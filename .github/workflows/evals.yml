@@ -10,19 +10,19 @@ on:
 
 jobs:
   evals:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
       - name: Cache embedding and reranker models
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache
           key: models-${{ hashFiles('search.py', 'data/chunks.jsonl') }}
@@ -36,7 +36,7 @@ jobs:
       - name: Answer evals + judge + gate
         if: env.OPENROUTER_API_KEY != ''
         run: python evals.py --judge --gate
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: eval-report
