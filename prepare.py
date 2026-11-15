@@ -54,7 +54,8 @@ def main() -> None:
         (RAW / "days" / f"{iso(date)}.md").write_text(day_markdown(date, day_rows[0][1], cells), encoding="utf-8")
     year = iso(next(iter(days)))[:4]
     for w in weeks:
-        write_week(RAW / "weekly" / f"{year}-W{re.search(r'\d+', w[1]).group()}.docx", w)
+        week_no = re.search(r"\d+", w[1]).group()
+        write_week(RAW / "weekly" / f"{year}-W{week_no}.docx", w)
     print(f"days: {len(days)} .md | weekly: {len(weeks)} .docx")
 
 

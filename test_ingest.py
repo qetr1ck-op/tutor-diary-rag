@@ -15,6 +15,32 @@ def test_chunk_day_keeps_columns_with_empty_cells():
     assert chunk["subject"] == "yds"
 
 
+def test_extract_docx_keeps_structure():
+    """The raw .docx files are private, so this proves DOCX extraction on a document built here."""
+    from docx import Document
+    with tempfile.TemporaryDirectory() as tmp:
+        doc = Document()
+        doc.add_heading("Тижневий звіт. Тиждень 38", 0)
+        doc.add_heading("Повторювані труднощі", 1)
+        doc.add_paragraph("не чує усну інформацію", style="List Number")
+        doc.add_paragraph("нові текстури їжі", style="List Number")
+        table = doc.add_table(rows=1, cols=2)
+        table.rows[0].cells[0].text, table.rows[0].cells[1].text = "Матем", "3 з 5"
+        doc.save(Path(tmp, "w.docx"))
+        text = ingest.extract_docx(Path(tmp, "w.docx"))
+    assert "# Тижневий звіт. Тиждень 38" in text and "## Повторювані труднощі" in text, text
+    assert "1. не чує усну інформацію" in text and "2. нові текстури їжі" in text, text
+    assert "| Матем | 3 з 5 |" in text, text
+
+
+def test_read_text_strips_bom_and_detects_encoding():
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "a.md").write_bytes("﻿# Щоденник 14.09.2026".encode("utf-8"))
+        Path(tmp, "b.md").write_bytes("Щоденник: читання, переказ, диктант з української мови".encode("cp1251"))
+        assert ingest.read_text(Path(tmp, "a.md")) == "# Щоденник 14.09.2026"
+        assert "читання, переказ" in ingest.read_text(Path(tmp, "b.md"))
+
+
 def test_subject_of_handles_ocr_labels():
     cases = {"1. ЯДС": "yds", "3. Фіз-ра": "pe", "Снід.": "meal", "5. Читання": "reading", "Укр. м": "ukrainian",
              "Укриття": "shelter", "Тривога -> (Укриття)": "shelter", "Матем.": "math", "Хр ет": "ethics",

@@ -24,7 +24,7 @@ RAG над щоденником асистента (тьютора) про шк�
 
 ## Запуск
 
-Python 3.12.
+Python 3.10+ (розроблено на 3.12, синтаксис перевірено на 3.11).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
