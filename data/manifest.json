@@ -1,0 +1,822 @@
+{
+ "dataset_version": "dc16ce2da4c25aea",
+ "pipeline_version": "ingest-v1",
+ "ocr": "google/gemini-3.7-flash / ocr_v1",
+ "created_at": "2026-11-14T13:06:48+00:00",
+ "docs": {
+  "daily/2026-09-14": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-09-14",
+   "sources": [
+    "days/2026-09-14.md"
+   ],
+   "raw_hash": "3b524a3f29a459a0",
+   "doc_hash": "f48926bb9c7ccf7f",
+   "chunks": 11
+  },
+  "daily/2026-10-07": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-07",
+   "sources": [
+    "days/2026-10-07.md"
+   ],
+   "raw_hash": "1658af6f6d49c1de",
+   "doc_hash": "7a7ca9a2b73ba33b",
+   "chunks": 13
+  },
+  "daily/2026-10-19": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-19",
+   "sources": [
+    "days/2026-10-19.md"
+   ],
+   "raw_hash": "f534fe6d464c631c",
+   "doc_hash": "6243c3a09760358f",
+   "chunks": 14
+  },
+  "daily/2026-10-26": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-26",
+   "sources": [
+    "days/2026-10-26.md"
+   ],
+   "raw_hash": "d49889a7fae672d8",
+   "doc_hash": "d4ddb81dc23e9583",
+   "chunks": 9
+  },
+  "daily/2026-10-27": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-27",
+   "sources": [
+    "days/2026-10-27.md"
+   ],
+   "raw_hash": "50124a2feab6bbe8",
+   "doc_hash": "26d0ecd6c77ec0bb",
+   "chunks": 6
+  },
+  "daily/2026-10-28": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-28",
+   "sources": [
+    "days/2026-10-28.md"
+   ],
+   "raw_hash": "0f3d951a544fb5bb",
+   "doc_hash": "52a5894eff30b123",
+   "chunks": 1
+  },
+  "daily/2026-10-29": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-29",
+   "sources": [
+    "days/2026-10-29.md"
+   ],
+   "raw_hash": "ce3ad23b71f5dc63",
+   "doc_hash": "b0c738e056e9b88e",
+   "chunks": 1
+  },
+  "daily/2026-10-30": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-10-30",
+   "sources": [
+    "days/2026-10-30.md"
+   ],
+   "raw_hash": "703583959c4883ae",
+   "doc_hash": "c1be06995f3c0835",
+   "chunks": 1
+  },
+  "daily/2026-11-06": {
+   "type": "daily",
+   "format": "md",
+   "date": "2026-11-06",
+   "sources": [
+    "days/2026-11-06.md"
+   ],
+   "raw_hash": "a5bcc8c59dffee1d",
+   "doc_hash": "4042c38dee710649",
+   "chunks": 14
+  },
+  "weekly/2026-W38": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-09-18",
+   "sources": [
+    "weekly/2026-W38.docx"
+   ],
+   "raw_hash": "d43c556d59a2b306",
+   "doc_hash": "f44231c939e78de2",
+   "chunks": 3
+  },
+  "weekly/2026-W39": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-09-25",
+   "sources": [
+    "weekly/2026-W39.docx"
+   ],
+   "raw_hash": "c933704525ff3bc4",
+   "doc_hash": "d904fb23ff8589a5",
+   "chunks": 3
+  },
+  "weekly/2026-W40": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "",
+   "sources": [
+    "weekly/2026-W40.docx"
+   ],
+   "raw_hash": "5c1b2aea68ee28f0",
+   "doc_hash": "7a45463a6103ace4",
+   "chunks": 3
+  },
+  "weekly/2026-W41": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-10-09",
+   "sources": [
+    "weekly/2026-W41.docx"
+   ],
+   "raw_hash": "64cd4a8c3500856c",
+   "doc_hash": "18daed5f6cb567ab",
+   "chunks": 4
+  },
+  "weekly/2026-W42": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-10-16",
+   "sources": [
+    "weekly/2026-W42.docx"
+   ],
+   "raw_hash": "88fef7de5c753c0d",
+   "doc_hash": "847bbcb3a7400db4",
+   "chunks": 3
+  },
+  "weekly/2026-W43": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-10-23",
+   "sources": [
+    "weekly/2026-W43.docx"
+   ],
+   "raw_hash": "4206aa26470192e3",
+   "doc_hash": "d01f65473e44769d",
+   "chunks": 4
+  },
+  "weekly/2026-W44": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-10-30",
+   "sources": [
+    "weekly/2026-W44.docx"
+   ],
+   "raw_hash": "5f9c9e098fba87a9",
+   "doc_hash": "56edc56092e60fa8",
+   "chunks": 3
+  },
+  "weekly/2026-W45": {
+   "type": "weekly",
+   "format": "docx",
+   "date": "2026-11-06",
+   "sources": [
+    "weekly/2026-W45.docx"
+   ],
+   "raw_hash": "bc97f1080716ce66",
+   "doc_hash": "6158709ac9b31c98",
+   "chunks": 3
+  },
+  "daily/2026-09-02": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-02",
+   "sources": [
+    "photos/2026-09-02.jpg"
+   ],
+   "raw_hash": "e509e46b0501757a",
+   "doc_hash": "1b970a185d0fe41d",
+   "chunks": 8
+  },
+  "daily/2026-09-03": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-03",
+   "sources": [
+    "photos/2026-09-03.jpg"
+   ],
+   "raw_hash": "c1b550b01f452421",
+   "doc_hash": "d72e82561adc4d39",
+   "chunks": 9
+  },
+  "daily/2026-09-07": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-07",
+   "sources": [
+    "photos/2026-09-07.jpg"
+   ],
+   "raw_hash": "be51c9cfe07aa173",
+   "doc_hash": "35903409f4464667",
+   "chunks": 10
+  },
+  "daily/2026-09-11": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-11",
+   "sources": [
+    "photos/2026-09-11.jpg"
+   ],
+   "raw_hash": "941403687b4578da",
+   "doc_hash": "5a74829b97e5ea82",
+   "chunks": 8
+  },
+  "daily/2026-09-15": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-15",
+   "sources": [
+    "photos/2026-09-15.jpg"
+   ],
+   "raw_hash": "b83bf3830065c059",
+   "doc_hash": "4af437c84475224b",
+   "chunks": 11
+  },
+  "daily/2026-09-16": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-16",
+   "sources": [
+    "photos/2026-09-16.jpg"
+   ],
+   "raw_hash": "4662525e9fa07f76",
+   "doc_hash": "06ddfdf8993bbaa8",
+   "chunks": 11
+  },
+  "daily/2026-09-17": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-17",
+   "sources": [
+    "photos/2026-09-17.jpg"
+   ],
+   "raw_hash": "b366f000a9dbb428",
+   "doc_hash": "3f48482ee9d3a8db",
+   "chunks": 9
+  },
+  "daily/2026-09-18": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-18",
+   "sources": [
+    "photos/2026-09-18.jpg"
+   ],
+   "raw_hash": "7807c03f8ddd368a",
+   "doc_hash": "5507f25b41c12210",
+   "chunks": 10
+  },
+  "daily/2026-09-21": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-21",
+   "sources": [
+    "photos/2026-09-21.jpg"
+   ],
+   "raw_hash": "bd21a10b39def36a",
+   "doc_hash": "9eebb1598b5b9331",
+   "chunks": 9
+  },
+  "daily/2026-09-22": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-22",
+   "sources": [
+    "photos/2026-09-22.jpg"
+   ],
+   "raw_hash": "a640a7414b336f01",
+   "doc_hash": "b8eeecb2501e466c",
+   "chunks": 9
+  },
+  "daily/2026-09-23": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-23",
+   "sources": [
+    "photos/2026-09-23.jpg"
+   ],
+   "raw_hash": "c175a159a89d5667",
+   "doc_hash": "ce3a4bc50c704f19",
+   "chunks": 8
+  },
+  "daily/2026-09-24": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-24",
+   "sources": [
+    "photos/2026-09-24.jpg"
+   ],
+   "raw_hash": "8d7601a2194775fe",
+   "doc_hash": "e9fcc31a77df9225",
+   "chunks": 11
+  },
+  "daily/2026-09-25": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-25",
+   "sources": [
+    "photos/2026-09-25.jpg"
+   ],
+   "raw_hash": "b89d90e5e2c9e95b",
+   "doc_hash": "2078558f90dc71ac",
+   "chunks": 9
+  },
+  "daily/2026-09-28": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-28",
+   "sources": [
+    "photos/2026-09-28.jpg"
+   ],
+   "raw_hash": "3c7872c11ccc34ee",
+   "doc_hash": "a183e727b3feb72b",
+   "chunks": 9
+  },
+  "daily/2026-09-29": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-29",
+   "sources": [
+    "photos/2026-09-29.jpg"
+   ],
+   "raw_hash": "ba3c8f4f7bd70b56",
+   "doc_hash": "a9dc2ae6689d758d",
+   "chunks": 9
+  },
+  "daily/2026-09-30": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-09-30",
+   "sources": [
+    "photos/2026-09-30.jpg"
+   ],
+   "raw_hash": "c2b4ca48f3c6d4c1",
+   "doc_hash": "9c1ad4baa01dd300",
+   "chunks": 9
+  },
+  "daily/2026-10-01": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-01",
+   "sources": [
+    "photos/2026-10-01.jpg"
+   ],
+   "raw_hash": "248468506167819f",
+   "doc_hash": "d572e830f5602828",
+   "chunks": 9
+  },
+  "daily/2026-10-02": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-02",
+   "sources": [
+    "photos/2026-10-02.jpg"
+   ],
+   "raw_hash": "ec4d6a50f47e535e",
+   "doc_hash": "1889f744882c8c3f",
+   "chunks": 4
+  },
+  "daily/2026-10-05": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-05",
+   "sources": [
+    "photos/2026-10-05.jpg"
+   ],
+   "raw_hash": "7f18857a8d36aa79",
+   "doc_hash": "514faeb95e9cf195",
+   "chunks": 9
+  },
+  "daily/2026-10-06": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-06",
+   "sources": [
+    "photos/2026-10-06.jpg"
+   ],
+   "raw_hash": "d685d6f74f9554d5",
+   "doc_hash": "d025de26d3d259c6",
+   "chunks": 9
+  },
+  "daily/2026-10-08": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-08",
+   "sources": [
+    "photos/2026-10-08.jpg"
+   ],
+   "raw_hash": "9816a786089865c4",
+   "doc_hash": "c1f0023804ab2538",
+   "chunks": 10
+  },
+  "daily/2026-10-09": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-09",
+   "sources": [
+    "photos/2026-10-09.jpg"
+   ],
+   "raw_hash": "a3e4bfa9b60dd867",
+   "doc_hash": "055ce0290c441fd9",
+   "chunks": 10
+  },
+  "daily/2026-10-12": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-12",
+   "sources": [
+    "photos/2026-10-12.jpg"
+   ],
+   "raw_hash": "3eb5b9956cc2729b",
+   "doc_hash": "0bf1857219df63fe",
+   "chunks": 10
+  },
+  "daily/2026-10-13": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-13",
+   "sources": [
+    "photos/2026-10-13.jpg"
+   ],
+   "raw_hash": "d73d365132619282",
+   "doc_hash": "8651b66ca04fc1fd",
+   "chunks": 10
+  },
+  "daily/2026-10-14": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-14",
+   "sources": [
+    "photos/2026-10-14.jpg"
+   ],
+   "raw_hash": "bd8ec66ce334ce4d",
+   "doc_hash": "0b85f86c493f5960",
+   "chunks": 5
+  },
+  "daily/2026-10-15": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-15",
+   "sources": [
+    "photos/2026-10-15.jpg"
+   ],
+   "raw_hash": "55eb2a936cf6750e",
+   "doc_hash": "e3f7622014c48ee7",
+   "chunks": 8
+  },
+  "daily/2026-10-16": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-16",
+   "sources": [
+    "photos/2026-10-16.jpg"
+   ],
+   "raw_hash": "ffa4e6cc3da4503a",
+   "doc_hash": "2300ffd78881eba0",
+   "chunks": 12
+  },
+  "daily/2026-10-20": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-20",
+   "sources": [
+    "photos/2026-10-20.jpg"
+   ],
+   "raw_hash": "fb8ecf47bc4391aa",
+   "doc_hash": "d927e15f4bcc1db9",
+   "chunks": 10
+  },
+  "daily/2026-10-21": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-21",
+   "sources": [
+    "photos/2026-10-21.jpg"
+   ],
+   "raw_hash": "a889401839fb40dc",
+   "doc_hash": "0abb208bb78bce8f",
+   "chunks": 13
+  },
+  "daily/2026-10-22": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-22",
+   "sources": [
+    "photos/2026-10-22.jpg"
+   ],
+   "raw_hash": "d213a45dfe72901a",
+   "doc_hash": "e674e3c014581b9a",
+   "chunks": 5
+  },
+  "daily/2026-10-23": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-10-23",
+   "sources": [
+    "photos/2026-10-23.jpg"
+   ],
+   "raw_hash": "841c7d042c28586c",
+   "doc_hash": "f27a2b2e729a13d6",
+   "chunks": 8
+  },
+  "daily/2026-11-02": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-02",
+   "sources": [
+    "photos/2026-11-02.jpg"
+   ],
+   "raw_hash": "375dbe9b998a2604",
+   "doc_hash": "502431c87ab38683",
+   "chunks": 10
+  },
+  "daily/2026-11-03": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-03",
+   "sources": [
+    "photos/2026-11-03.jpg"
+   ],
+   "raw_hash": "c24afed900333fd2",
+   "doc_hash": "a305c470028d51d5",
+   "chunks": 10
+  },
+  "daily/2026-11-04": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-04",
+   "sources": [
+    "photos/2026-11-04.jpg"
+   ],
+   "raw_hash": "927f115f4f276351",
+   "doc_hash": "d709b26e2fd9f862",
+   "chunks": 10
+  },
+  "daily/2026-11-05": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-05",
+   "sources": [
+    "photos/2026-11-05.jpg"
+   ],
+   "raw_hash": "bfe4f5dd5a01e246",
+   "doc_hash": "d8d99b13e4b82869",
+   "chunks": 12
+  },
+  "daily/2026-11-09": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-09",
+   "sources": [
+    "photos/2026-11-09.jpg"
+   ],
+   "raw_hash": "063e09827effe797",
+   "doc_hash": "670d82e6c21b7019",
+   "chunks": 12
+  },
+  "daily/2026-11-10": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-10",
+   "sources": [
+    "photos/2026-11-10.jpg"
+   ],
+   "raw_hash": "d138583130703675",
+   "doc_hash": "8e66de3db8a2d056",
+   "chunks": 11
+  },
+  "daily/2026-11-11": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-11",
+   "sources": [
+    "photos/2026-11-11.jpg"
+   ],
+   "raw_hash": "3d7a077a51d80fcb",
+   "doc_hash": "7103e825b7dcffc1",
+   "chunks": 10
+  },
+  "daily/2026-11-12": {
+   "type": "daily",
+   "format": "photo",
+   "date": "2026-11-12",
+   "sources": [
+    "photos/2026-11-12.jpg"
+   ],
+   "raw_hash": "b9999b3aed576e2f",
+   "doc_hash": "872550250c00a9ba",
+   "chunks": 10
+  }
+ },
+ "skipped": [
+  {
+   "source": "days/2026-09-11.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-11"
+  },
+  {
+   "source": "days/2026-09-15.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-15"
+  },
+  {
+   "source": "days/2026-09-16.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-16"
+  },
+  {
+   "source": "days/2026-09-17.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-17"
+  },
+  {
+   "source": "days/2026-09-18.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-18"
+  },
+  {
+   "source": "days/2026-09-21.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-21"
+  },
+  {
+   "source": "days/2026-09-22.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-22"
+  },
+  {
+   "source": "days/2026-09-23.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-23"
+  },
+  {
+   "source": "days/2026-09-24.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-24"
+  },
+  {
+   "source": "days/2026-09-25.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-25"
+  },
+  {
+   "source": "days/2026-09-28.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-28"
+  },
+  {
+   "source": "days/2026-09-29.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-29"
+  },
+  {
+   "source": "days/2026-09-30.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-09-30"
+  },
+  {
+   "source": "days/2026-10-01.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-01"
+  },
+  {
+   "source": "days/2026-10-02.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-02"
+  },
+  {
+   "source": "days/2026-10-05.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-05"
+  },
+  {
+   "source": "days/2026-10-06.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-06"
+  },
+  {
+   "source": "days/2026-10-08.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-08"
+  },
+  {
+   "source": "days/2026-10-09.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-09"
+  },
+  {
+   "source": "days/2026-10-12.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-12"
+  },
+  {
+   "source": "days/2026-10-13.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-13"
+  },
+  {
+   "source": "days/2026-10-14.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-14"
+  },
+  {
+   "source": "days/2026-10-15.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-15"
+  },
+  {
+   "source": "days/2026-10-16.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-16"
+  },
+  {
+   "source": "days/2026-10-20.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-20"
+  },
+  {
+   "source": "days/2026-10-21.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-21"
+  },
+  {
+   "source": "days/2026-10-22.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-22"
+  },
+  {
+   "source": "days/2026-10-23.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-10-23"
+  },
+  {
+   "source": "days/2026-11-02.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-02"
+  },
+  {
+   "source": "days/2026-11-03.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-03"
+  },
+  {
+   "source": "days/2026-11-04.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-04"
+  },
+  {
+   "source": "days/2026-11-05.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-05"
+  },
+  {
+   "source": "days/2026-11-09.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-09"
+  },
+  {
+   "source": "days/2026-11-10.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-10"
+  },
+  {
+   "source": "days/2026-11-11.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-11"
+  },
+  {
+   "source": "days/2026-11-12.md",
+   "status": "superseded_by_photo",
+   "of": "daily/2026-11-12"
+  }
+ ],
+ "chunking": {
+  "structure": {
+   "chunks": 462,
+   "cut_rows": 0,
+   "mixed_lessons": 0,
+   "avg_tokens": 108,
+   "max_tokens": 406
+  },
+  "fixed_200_40": {
+   "chunks": 258,
+   "cut_rows": 215,
+   "mixed_lessons": 181,
+   "avg_tokens": 184,
+   "max_tokens": 200
+  }
+ }
+}

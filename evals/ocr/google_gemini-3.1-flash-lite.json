@@ -1,0 +1,23 @@
+{
+ "model": "google/gemini-3.1-flash-lite",
+ "photos": 3,
+ "days": 3,
+ "unmatched_dates": [],
+ "cer_mean": 0.415,
+ "word_recall_mean": 0.644,
+ "tokens": {
+  "in": 4326,
+  "out": 1848,
+  "seconds": 8.6
+ },
+ "per_day": {
+  "2026-09-15": 0.31,
+  "2026-10-14": 0.531,
+  "2026-11-12": 0.404
+ },
+ "word_recall": {
+  "2026-09-15": 0.819,
+  "2026-10-14": 0.514,
+  "2026-11-12": 0.6
+ }
+}

@@ -1,0 +1,17 @@
+[
+  {"id": "r01", "kind": "paraphrase, no date", "question": "Який сир Макс спробував і йому не сподобався?", "relevant": ["daily/2026-10-09::meal", "weekly/2026-W41::Предмети"], "note": "detail is in the transcript, not on the photo: in the corpus only W41 has it"},
+  {"id": "r02", "kind": "date", "question": "Що робили під час повітряної тривоги 20 жовтня?", "relevant": ["daily/2026-10-20"]},
+  {"id": "r03", "kind": "paraphrase, no date", "question": "Коли Макс сам попросив у однокласників щось поїсти?", "relevant": ["daily/2026-10-20::other", "weekly/2026-W43::Загалом"], "note": "OCR of 20.10 lost who he asked; W43 summary keeps it"},
+  {"id": "r04", "kind": "paraphrase, no date", "question": "Яке правило про м'якість приголосних запам'ятав Макс?", "relevant": ["daily/2026-10-20::ukrainian"]},
+  {"id": "r05", "kind": "date", "question": "Що малювали на мистецтві 9 жовтня?", "relevant": ["daily/2026-10-09::art"]},
+  {"id": "r06", "kind": "date", "question": "Чи розказав Макс вірш 9 жовтня?", "relevant": ["daily/2026-10-09::reading", "daily/2026-10-09::other"]},
+  {"id": "r07", "kind": "date", "question": "Що Макс сказав про танці після школи 7 жовтня?", "relevant": ["daily/2026-10-07::dance"]},
+  {"id": "r08", "kind": "paraphrase, no date", "question": "Коли було перше індивідуальне тренування?", "relevant": ["daily/2026-10-07::pe"]},
+  {"id": "r09", "kind": "date", "question": "Про що була етика 24 вересня?", "relevant": ["daily/2026-09-24::ethics"]},
+  {"id": "r10", "kind": "exact term", "question": "Лексика с.100 SB на англійській", "relevant": ["daily/2026-09-24::english"]},
+  {"id": "r11", "kind": "date", "question": "Які казки читали 15.09?", "relevant": ["daily/2026-09-15::reading"]},
+  {"id": "r12", "kind": "weekly", "question": "Які труднощі повторювались на 38 тижні?", "relevant": ["weekly/2026-W38::Повторювані труднощі"]},
+  {"id": "r13", "kind": "date", "question": "Як Макс поводився на фізкультурі 15 вересня?", "relevant": ["daily/2026-09-15::pe"]},
+  {"id": "r14", "kind": "metadata filter", "question": "труднощі на уроці", "filter": {"from": "2026-10-07", "to": "2026-10-07", "subject": "math"}, "relevant": ["daily/2026-10-07::math"]},
+  {"id": "r15", "kind": "date", "question": "Що задали додому з мови 9 жовтня?", "relevant": ["daily/2026-10-09::study"]}
+]

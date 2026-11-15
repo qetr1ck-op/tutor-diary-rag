@@ -1,0 +1,45 @@
+# Evals on every push and pull request. Fails when retrieval or answer metrics drop below evals/thresholds.json.
+# Runs on the committed, anonymized data/chunks.jsonl: no OCR and no raw data in CI.
+# Answer evals need the repo secret OPENROUTER_API_KEY (Settings -> Secrets and variables -> Actions);
+# without it that step is skipped and only the free offline + retrieval checks run.
+name: evals
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Cache embedding and reranker models
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: models-${{ hashFiles('search.py', 'data/chunks.jsonl') }}
+          restore-keys: models-
+      - name: Offline checks (no key, no cost)
+        run: |
+          python test_ingest.py
+          python evals.py --lint
+      - name: Retrieval eval + gate
+        run: python search.py --gate
+      - name: Answer evals + judge + gate
+        if: env.OPENROUTER_API_KEY != ''
+        run: python evals.py --judge --gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: |
+            evals/results/
+            evals/retrieval_results.json

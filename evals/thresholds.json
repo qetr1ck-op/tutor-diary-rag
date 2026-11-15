@@ -1,0 +1,12 @@
+{
+ "_comment": "evals.py --gate fails the run (exit 1) when a metric is below its floor, or false_abstain above its ceiling.",
+ "pass": 0.75,
+ "abstain": 0.9,
+ "false_abstain": 0.15,
+ "cited": 0.8,
+ "facts": 0.75,
+ "judge": 0.75,
+ "grounded": 0.85,
+ "retrieval_recall": 0.85,
+ "retrieval_mrr": 0.7
+}

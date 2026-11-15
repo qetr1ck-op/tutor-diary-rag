@@ -1,0 +1,83 @@
+{
+ "vector minilm": {
+  "recall": 0.333,
+  "mrr": 0.244,
+  "misses": [
+   "r01",
+   "r03",
+   "r04",
+   "r05",
+   "r07",
+   "r09",
+   "r10",
+   "r11",
+   "r12",
+   "r13"
+  ],
+  "ms": 23
+ },
+ "vector mpnet": {
+  "recall": 0.267,
+  "mrr": 0.18,
+  "misses": [
+   "r01",
+   "r03",
+   "r04",
+   "r05",
+   "r06",
+   "r07",
+   "r09",
+   "r11",
+   "r12",
+   "r13",
+   "r15"
+  ],
+  "ms": 46
+ },
+ "bm25": {
+  "recall": 0.733,
+  "mrr": 0.617,
+  "misses": [
+   "r01",
+   "r03",
+   "r11",
+   "r13"
+  ],
+  "ms": 0
+ },
+ "hybrid mpnet": {
+  "recall": 0.8,
+  "mrr": 0.569,
+  "misses": [
+   "r01",
+   "r03",
+   "r05"
+  ],
+  "ms": 9
+ },
+ "hybrid+ms-marco": {
+  "recall": 0.867,
+  "mrr": 0.674,
+  "misses": [
+   "r01",
+   "r03"
+  ],
+  "ms": 501
+ },
+ "hybrid+bge-m3": {
+  "recall": 0.933,
+  "mrr": 0.778,
+  "misses": [
+   "r01"
+  ],
+  "ms": 1557
+ },
+ "+date filter": {
+  "recall": 0.933,
+  "mrr": 0.813,
+  "misses": [
+   "r01"
+  ],
+  "ms": 1229
+ }
+}

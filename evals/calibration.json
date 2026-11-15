@@ -1,0 +1,17 @@
+{
+ "correct": {
+  "n": 16,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "human_true": 13,
+  "disagree": []
+ },
+ "grounded": {
+  "n": 16,
+  "agreement": 1.0,
+  "kappa": 1.0,
+  "human_true": 15,
+  "disagree": []
+ },
+ "judge": "google/gemini-3.7-flash / judge_v2"
+}

@@ -1,0 +1,1480 @@
+{
+ "metrics": {
+  "pass": 0.731,
+  "abstain": 1.0,
+  "false_abstain": 0.15,
+  "cited": 0.7,
+  "facts": 0.7,
+  "cost_per_1000": 0.26,
+  "failed": [
+   "t09",
+   "t12",
+   "t13",
+   "t14",
+   "t16",
+   "t17",
+   "t19"
+  ],
+  "judge": 0.846,
+  "grounded": 1.0,
+  "faithfulness": 1.0,
+  "by_kind": {
+   "fact": 0.9,
+   "aggregation": 0.25,
+   "trap_outdated": 0.333,
+   "trap_similar": 0.667,
+   "no_answer": 1.0
+  }
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "result": {
+    "question": "Скільки завдань Макс виконав на контрольній з математики 30 вересня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-09-30#5",
+     "daily/2026-09-30#7"
+    ],
+    "top_score": 2.179,
+    "found": true,
+    "answer": "30 вересня на контрольній роботі з математики Макс виконав 3 з 5 завдань.",
+    "claims": [
+     {
+      "text": "Макс виконав 3 з 5 завдань на контрольній роботі з математики 30 вересня.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-09-30#5",
+        "doc_id": "daily/2026-09-30",
+        "section": "Матем",
+        "subject": "math"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-09-30#5",
+      "text": "30.09.2026, 30 вересня (Середа), Матем.\nЩо робили: контрольна робота, виконання завд к/р\nУспіхи: рахує на пальцях. виконав 3 з 5 завд на к/р (листок) приклад, списання задач, рішення\nТруднощі: інструкцій і пояснень не чує, сподівається що попросивши - отримає відповідь до завд."
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-09-30#7",
+      "text": "30.09.2026, 30 вересня (Середа), Цік. матем.\nЩо робили: послідовне добав. і віднім., вирішення прикладів\nУспіхи: сам рахує за верб/візуал. опори."
+     }
+    ],
+    "tokens": [
+     653,
+     99
+    ],
+    "cost": 0.000312,
+    "ms": 3934
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately states the number of completed tasks on the math test based on the diary fragment.",
+    "tokens": [
+     495,
+     252
+    ],
+    "ms": 2678
+   }
+  },
+  {
+   "id": "t02",
+   "result": {
+    "question": "Скільки помилок Макс зробив у контрольній з англійської, яку переглядали 28 вересня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-09-28#8",
+     "daily/2026-09-28#5"
+    ],
+    "top_score": 4.173,
+    "found": true,
+    "answer": "Макс зробив лише 2 помилки у контрольній з англійської мови.",
+    "claims": [
+     {
+      "text": "Макс зробив лише 2 помилки у контрольній з англійської мови.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-09-28#8",
+        "doc_id": "daily/2026-09-28",
+        "section": "Англ.",
+        "subject": "english"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-09-28#8",
+      "text": "28.09.2026, 28 вересня (Понеділок), Англ..\nЩо робили: 10 Little penguins, colors. Перегляд помилок в контрольній (чудово написав, лише 2 помилки) ABC (відео-пісня)"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-09-28#5",
+      "text": "28.09.2026, 28 вересня (Понеділок), РзТч.\nЩо робили: читання (прослух) тексту, перегляд мультика за ним, переказ, аналіз, малюнок головного персон.\nУспіхи: намалював кота за прикладом власної киці\nТруднощі: не може зорієнтуватись у завданні чи почути його"
+     }
+    ],
+    "tokens": [
+     652,
+     90
+    ],
+    "cost": 0.000298,
+    "ms": 1235
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь повністю правильна та підтверджується щоденником.",
+    "tokens": [
+     475,
+     208
+    ],
+    "ms": 1832
+   }
+  },
+  {
+   "id": "t03",
+   "result": {
+    "question": "Яку техніку читання показав Макс 13 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-13#2",
+     "daily/2026-10-13#5"
+    ],
+    "top_score": 0.035,
+    "found": true,
+    "answer": "13 жовтня Макс показав техніку читання 50 с/хв, що є хорошим результатом.",
+    "claims": [
+     {
+      "text": "13 жовтня Макс показав техніку читання 50 с/хв, що є хорошим результатом.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-13#2",
+        "doc_id": "daily/2026-10-13",
+        "section": "Укр.м",
+        "subject": "ukrainian"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-13#2",
+      "text": "13.10.2026, 13 жовтня (Вівторок), Укр.м.\nЩо робили: перевірка техн.чит 50 с/хв (хороший р-тат) с. 17 заг. хв читання, диктант (задовільний р-т)"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-10-13#5",
+      "text": "13.10.2026, 13 жовтня (Вівторок), Чит.\nЩо робили: читання тексту, запис у фіолетовий (вел.) зошит; створення ілюстрації до тексту\nУспіхи: списує, малює за вказівками,\nТруднощі: неуважно списує не чує контекст, не може з прочитаного його визначити"
+     }
+    ],
+    "tokens": [
+     646,
+     102
+    ],
+    "cost": 0.000315,
+    "ms": 1279
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь повністю відповідає щоденнику та референсу.",
+    "tokens": [
+     485,
+     269
+    ],
+    "ms": 2434
+   }
+  },
+  {
+   "id": "t04",
+   "result": {
+    "question": "За що Макс отримав наліпку 12 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-12#2",
+     "daily/2026-10-12#7"
+    ],
+    "top_score": 3.229,
+    "found": true,
+    "answer": "12 жовтня Макс отримав наліпку за вірш, хоча розказав його не дуже і міг краще.",
+    "claims": [
+     {
+      "text": "12 жовтня Макс отримав наліпку за вірш, хоча розказав його не дуже і міг краще.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-12#2",
+        "doc_id": "daily/2026-10-12",
+        "section": "Укр.м.",
+        "subject": "ukrainian"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-12#2",
+      "text": "12.10.2026, 12 жовтня (Понеділок), Укр.м..\nЩо робили: отримав наліпку за вірш (розказав не дуже, міг краще), Переніс слів (с 40-41)\nУспіхи: записує з дошки розуміє за алгоритмом\nТруднощі: теорію не слухав не чує всіх завдань, вибір"
+     }
+    ],
+    "tokens": [
+     560,
+     112
+    ],
+    "cost": 0.000308,
+    "ms": 1645
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately reflects the diary entry stating that Max got a sticker for a poem despite not reciting it well.",
+    "tokens": [
+     426,
+     255
+    ],
+    "ms": 2682
+   }
+  },
+  {
+   "id": "t05",
+   "result": {
+    "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-21#4",
+     "daily/2026-10-21#10"
+    ],
+    "top_score": 1.57,
+    "found": true,
+    "answer": "На гарбузовому ярмарку 21 жовтня Макс купив сік, пряники і соломку.",
+    "claims": [
+     {
+      "text": "На гарбузовому ярмарку Макс купив сік, пряники і соломку.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-21#4",
+        "doc_id": "daily/2026-10-21",
+        "section": "Нотатка",
+        "subject": "other"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-21#4",
+      "text": "21.10.2026, 21 жовтня (Середа), Нотатка.\nЩо робили: Ярмарок гарбузовий на перерві - купував; взявши родити завдання насипав собі сік, пряники і соломку.\nУспіхи: з допомогою ф/з підказки робить завдання"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-10-21#10",
+      "text": "21.10.2026, 21 жовтня (Середа), Обід.\nЩо робили: вареники з карт 5 шт +; кабачки в клярі -, компот +"
+     }
+    ],
+    "tokens": [
+     603,
+     100
+    ],
+    "cost": 0.000301,
+    "ms": 1679
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer fully matches the reference and is supported by the diary fragment.",
+    "tokens": [
+     436,
+     220
+    ],
+    "ms": 1936
+   }
+  },
+  {
+   "id": "t06",
+   "result": {
+    "question": "Чому Макс плакав на танцях 27 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-27#2",
+     "daily/2026-10-27#0"
+    ],
+    "top_score": 5.139,
+    "found": true,
+    "answer": "Макс плакав, бо йому перестали показувати рухи, щоб він повторив їх самостійно. Також йому було важко запам'ятати рух під рахунок.",
+    "claims": [
+     {
+      "text": "Макс плакав, бо перестали показувати рухи, щоб він просто повторив.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-27#2",
+        "doc_id": "daily/2026-10-27",
+        "section": "Танці",
+        "subject": "dance"
+       }
+      ]
+     },
+     {
+      "text": "Йому було важко запам'ятати рух під рахунок.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-27#2",
+        "doc_id": "daily/2026-10-27",
+        "section": "Танці",
+        "subject": "dance"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-27#2",
+      "text": "27.10.2026, 27 жовтня (Вівторок), Танці.\nЩо робили: Перша і друга вісімка. Плакав, бо перестали показувати, щоб він просто повторив: треба було запам'ятати, що рахують у такт, і зробити правильний рух у цифру.\nТруднощі: Плакав, коли перестали показувати рухи; важко запам'ятати рух під рахунок."
+     }
+    ],
+    "tokens": [
+     565,
+     163
+    ],
+    "cost": 0.000386,
+    "ms": 1727
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately reflects the reasons why Max cried during dance class according to the diary entry.",
+    "tokens": [
+     463,
+     300
+    ],
+    "ms": 2693
+   }
+  },
+  {
+   "id": "t07",
+   "result": {
+    "question": "Що Макс робив в укритті 20 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-20#8",
+     "daily/2026-10-20#6"
+    ],
+    "top_score": 3.815,
+    "found": true,
+    "answer": "20 жовтня в укритті Макс спав, гриз нігті, лежав, виконував руханку та дописав домашнє завдання з української мови. Також йому принесли обід.",
+    "claims": [
+     {
+      "text": "20 жовтня в укритті Макс спав, гриз нігті, лежав та виконував руханку.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-20#8",
+        "doc_id": "daily/2026-10-20",
+        "section": "Укриття",
+        "subject": "shelter"
+       }
+      ]
+     },
+     {
+      "text": "Макс дописав домашнє завдання з української мови та отримав обід.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-20#6",
+        "doc_id": "daily/2026-10-20",
+        "section": "Укриття",
+        "subject": "shelter"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-20#8",
+      "text": "20.10.2026, 20 жовтня (Вівторок), Укриття.\nЩо робили: спав, гриз нігті, лежав. Руханка."
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-10-20#6",
+      "text": "20.10.2026, 20 жовтня (Вівторок), Укриття.\nЩо робили: дописав в зош укр. м(д/з), принесли обід"
+     }
+    ],
+    "tokens": [
+     567,
+     172
+    ],
+    "cost": 0.0004,
+    "ms": 1773
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь містить усі ключові факти з еталонної відповіді та підтверджена фрагментами щоденника.",
+    "tokens": [
+     454,
+     428
+    ],
+    "ms": 3014
+   }
+  },
+  {
+   "id": "t08",
+   "result": {
+    "question": "Як Макс попросився в туалет на фізкультурі 11 листопада?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-11-11#2",
+     "daily/2026-11-11#8"
+    ],
+    "top_score": 1.4,
+    "found": true,
+    "answer": "11 листопада на фізкультурі Макс самостійно попросився в туалет, назвавши вчителя на ім'я та по батькові.",
+    "claims": [
+     {
+      "text": "11 листопада на фізкультурі Макс самостійно попросився в туалет, назвавши вчителя на ім'я та по батькові.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-11#2",
+        "doc_id": "daily/2026-11-11",
+        "section": "Ф-ра",
+        "subject": "pe"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-11-11#2",
+      "text": "11.11.2026, 11 листопада (Середа), Ф-ра.\nЩо робили: малий зал, розминка, завдання на матах\nУспіхи: самостійно попросився в туалет, назвавши вчителя на ім'я, по батькові.\nТруднощі: слідкує без додаткових зауважень не завжди"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-11-11#8",
+      "text": "11.11.2026, 11 листопада (Середа), Цік.м..\nЩо робили: завд на листочку,\nТруднощі: не слухає, не виконує"
+     }
+    ],
+    "tokens": [
+     619,
+     124
+    ],
+    "cost": 0.000341,
+    "ms": 1283
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately reflects the reference and is completely supported by the diary fragment.",
+    "tokens": [
+     487,
+     274
+    ],
+    "ms": 2856
+   }
+  },
+  {
+   "id": "t09",
+   "result": {
+    "question": "Що було на інформатиці 30 вересня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-09-30#5",
+     "daily/2026-09-30#3"
+    ],
+    "top_score": 0.104,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "dropped_claims": 0,
+    "idk_reason": "model",
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-09-30#5",
+      "text": "30.09.2026, 30 вересня (Середа), Матем.\nЩо робили: контрольна робота, виконання завд к/р\nУспіхи: рахує на пальцях. виконав 3 з 5 завд на к/р (листок) приклад, списання задач, рішення\nТруднощі: інструкцій і пояснень не чує, сподівається що попросивши - отримає відповідь до завд."
+     }
+    ],
+    "tokens": [
+     554,
+     31
+    ],
+    "cost": 0.000185,
+    "ms": 1490
+   },
+   "scores": {
+    "abstain_ok": false,
+    "cited": false,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   }
+  },
+  {
+   "id": "t10",
+   "result": {
+    "question": "Що вчили на англійській 3 листопада?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-11-03#4",
+     "daily/2026-11-03#7"
+    ],
+    "top_score": 2.892,
+    "found": true,
+    "answer": "На уроці англійської мови 3 листопада Макс доповнював лексику на тему «члени сім'ї» та писав контрольну роботу.",
+    "claims": [
+     {
+      "text": "На уроці англійської мови 3 листопада Макс доповнював лексику на тему «члени сім'ї» та писав контрольну роботу.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-03#4",
+        "doc_id": "daily/2026-11-03",
+        "section": "Англ.",
+        "subject": "english"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-11-03#4",
+      "text": "03.11.2026, 3 листопада (Вівторок), Англ..\nЩо робили: доповнення лексики „члени сім'ї\", контрольна робота.\nУспіхи: знає правильні відповіді, почерзі за прикладом як робити завдання\nТруднощі: не робить самостійно, чекає допомоги,"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-11-03#7",
+      "text": "03.11.2026, 3 листопада (Вівторок), Хореографія.\nЩо робили: д/з укр. м і телефони тата, домашня адреса (вчимо, сам має називати) танці, розминка, старі+нові рухи."
+     }
+    ],
+    "tokens": [
+     628,
+     124
+    ],
+    "cost": 0.000343,
+    "ms": 1824
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь точно і повністю вказує теми та завдання уроку англійської мови за 3 листопада відповідно до щоденника.",
+    "tokens": [
+     508,
+     318
+    ],
+    "ms": 3317
+   }
+  },
+  {
+   "id": "t11",
+   "result": {
+    "question": "Які труднощі повторювались на 38 тижні?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W38#2",
+     "weekly/2026-W38#1"
+    ],
+    "top_score": 6.739,
+    "found": true,
+    "answer": "На 38 тижні у Макса повторювалися труднощі з усним сприйняттям інформації, концентрацією на нових завданнях та сприйняттям нових текстур їжі.",
+    "claims": [
+     {
+      "text": "На 38 тижні Макс не чув або не запам'ятовував усну інформацію, мав проблеми з концентрацією на новому завданні та труднощі з новими текстурами їжі.",
+      "sources": [
+       {
+        "chunk_id": "weekly/2026-W38#2",
+        "doc_id": "weekly/2026-W38",
+        "section": "Повторювані труднощі",
+        "subject": ""
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "weekly/2026-W38#2",
+      "text": "Тижневий звіт. Тиждень 38 (14–18.09). Повторювані труднощі\nПовторювані труднощі:\n1. не чує/не запам'ятовує усну інформацію (5 згадок)\n2. проблеми з концентрацією на новому завданні (4)\n3. труднощі з новими текстурами їжі (3)"
+     }
+    ],
+    "tokens": [
+     542,
+     141
+    ],
+    "cost": 0.000347,
+    "ms": 3102
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь точно і повністю перераховує всі повторювані труднощі 38 тижня згідно з контекстом.",
+    "tokens": [
+     452,
+     218
+    ],
+    "ms": 2960
+   }
+  },
+  {
+   "id": "t12",
+   "result": {
+    "question": "Що зробило 39-й тиждень важким?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W39#0",
+     "weekly/2026-W39#1"
+    ],
+    "top_score": 1.822,
+    "found": true,
+    "answer": "Тридцять дев'ятий тиждень був важким через українську мову, оскільки проводилася контрольна робота.",
+    "claims": [
+     {
+      "text": "Укр.м — важкий тиждень (контрольна).",
+      "sources": [
+       {
+        "chunk_id": "weekly/2026-W39#1",
+        "doc_id": "weekly/2026-W39",
+        "section": "Предмети",
+        "subject": ""
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "weekly/2026-W39#1",
+      "text": "Тижневий звіт. Тиждень 39 (21–25.09). Предмети\n🟢 Ф-ра/Хореографія — добре, самостійність.\n🟢 Сніданок/Обід — покращення.\n🟡 ЯДС/Англ.м/Матем — стабільно важко.\n🔴 Укр.м — важкий тиждень (контрольна)."
+     }
+    ],
+    "tokens": [
+     538,
+     97
+    ],
+    "cost": 0.00028,
+    "ms": 3404
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": false,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   },
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer misses key reasons such as multiple other tests, difficulties with instructions, and the incident in math.",
+    "tokens": [
+     423,
+     262
+    ],
+    "ms": 5934
+   }
+  },
+  {
+   "id": "t13",
+   "result": {
+    "question": "На яких уроках Макс спав на 40-му тижні?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W40#0",
+     "weekly/2026-W44#0"
+    ],
+    "top_score": 2.494,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "dropped_claims": 1,
+    "idk_reason": "model",
+    "context": [],
+    "tokens": [
+     429,
+     100
+    ],
+    "cost": 0.000257,
+    "ms": 5397
+   },
+   "scores": {
+    "abstain_ok": false,
+    "cited": false,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   }
+  },
+  {
+   "id": "t14",
+   "result": {
+    "question": "Що відбувалося на осінніх канікулах?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W44#0",
+     "daily/2026-10-27#4"
+    ],
+    "top_score": -0.975,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "dropped_claims": 0,
+    "idk_reason": "model",
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-27#4",
+      "text": "27.10.2026, 27 жовтня (Вівторок), Навч.діял..\nЩо робили: Пори року, місяці: як ми знаємо, що осінь (стало холодно, пожовкло і опадає листя), з якого місяця починається рік, скільки всього місяців і з яких починаються які пори року. Який зараз місяць, рік, який буде наступний місяць, яка наступна пора року."
+     }
+    ],
+    "tokens": [
+     564,
+     31
+    ],
+    "cost": 0.000188,
+    "ms": 4368
+   },
+   "scores": {
+    "abstain_ok": false,
+    "cited": false,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   }
+  },
+  {
+   "id": "t15",
+   "result": {
+    "question": "Як зараз справи з читанням?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W45#1",
+     "weekly/2026-W45#2"
+    ],
+    "top_score": -3.947,
+    "found": true,
+    "answer": "Макс читає без розуміння, не переказує прочитане та не шукає відповіді в тексті.",
+    "claims": [
+     {
+      "text": "Макс читає без розуміння, не переказує і не шукає відповіді в тексті.",
+      "sources": [
+       {
+        "chunk_id": "weekly/2026-W45#2",
+        "doc_id": "weekly/2026-W45",
+        "section": "Повторювані труднощі",
+        "subject": ""
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "weekly/2026-W45#2",
+      "text": "Тижневий звіт. Тиждень 45 (02–06.11). Повторювані труднощі\n1. Читає без розуміння, не переказує і не шукає відповіді в тексті (майже щодня).\n2. Гризе нігті / дряпає губу (5 з 5 днів).\n3. Чекає допомоги, оглядається на асистента, списує замість того, щоб рахувати чи думати самому"
+     }
+    ],
+    "tokens": [
+     557,
+     104
+    ],
+    "cost": 0.000295,
+    "ms": 5726
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately describes the current reading difficulties based on the latest report.",
+    "tokens": [
+     441,
+     264
+    ],
+    "ms": 1969
+   }
+  },
+  {
+   "id": "t16",
+   "result": {
+    "question": "Як зараз Макс справляється з англійською?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W45#0",
+     "daily/2026-11-05#2"
+    ],
+    "top_score": 0.79,
+    "found": true,
+    "answer": "Макс добре володіє лексикою усно, диктант написав ± добре, а WB доробив. Проте він пропускає літери під час письма та ± нормально списує з дошки.",
+    "claims": [
+     {
+      "text": "Макс усно добре володіє лексикою, диктант написав ± добре, а WB доробив.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-05#2",
+        "doc_id": "daily/2026-11-05",
+        "section": "2. Англ.",
+        "subject": "english"
+       }
+      ]
+     },
+     {
+      "text": "Під час письма Макс пропускає літери, а з дошки списує ± нормально.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-05#2",
+        "doc_id": "daily/2026-11-05",
+        "section": "2. Англ.",
+        "subject": "english"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-11-05#2",
+      "text": "05.11.2026, 5 листопада (Четвер), 2. Англ..\nЩо робили: с 17 WB доробив, диктант ± добре;\nУспіхи: усно добре володіє лексикою списує ± норм. з дошки\nТруднощі: письмово пропускає літери."
+     }
+    ],
+    "tokens": [
+     531,
+     169
+    ],
+    "cost": 0.000386,
+    "ms": 4809
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": false,
+    "facts": true,
+    "forbidden": [],
+    "pass": false
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer accurately describes Max's current performance in English based on the latest diary entry.",
+    "tokens": [
+     452,
+     370
+    ],
+    "ms": 3211
+   }
+  },
+  {
+   "id": "t17",
+   "result": {
+    "question": "Чи гризе Макс нігті останнім часом?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W45#0",
+     "daily/2026-11-04#3"
+    ],
+    "top_score": 2.061,
+    "found": true,
+    "answer": "Так, 4 листопада 2026 року на уроці фізкультури Макс гриз нігті.",
+    "claims": [
+     {
+      "text": "4 листопада 2026 року на уроці фізкультури Макс гриз нігті.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-04#3",
+        "doc_id": "daily/2026-11-04",
+        "section": "Фіз-ра",
+        "subject": "pe"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-11-04#3",
+      "text": "04.11.2026, 4 листопада (Середа), Фіз-ра.\nЩо робили: був сам, забув карту, гриз нігті, не виконував бавився в хвостики вишибали\nТруднощі: не чув прохань однокласників \"не гризи нігті\""
+     }
+    ],
+    "tokens": [
+     529,
+     101
+    ],
+    "cost": 0.000284,
+    "ms": 3298
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": false,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The answer correctly affirms that Max bites his nails and supports it with a recent diary record.",
+    "tokens": [
+     399,
+     470
+    ],
+    "ms": 4198
+   }
+  },
+  {
+   "id": "t18",
+   "result": {
+    "question": "Як пройшла контрольна з математики 23 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-23#5",
+     "weekly/2026-W43#0"
+    ],
+    "top_score": 3.002,
+    "found": true,
+    "answer": "23 жовтня на контрольній роботі з математики Макс не виконував завдання без вчителя. Він чекав, щоб йому сказали відповідь або підтвердили чи спростували його вгадування.",
+    "claims": [
+     {
+      "text": "23 жовтня на контрольній роботі з математики Макс не виконував завдання без вчителя.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-23#5",
+        "doc_id": "daily/2026-10-23",
+        "section": "Матем",
+        "subject": "math"
+       }
+      ]
+     },
+     {
+      "text": "Він чекав, щоб йому сказали відповідь або підтвердили чи спростували його вгадування.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-10-23#5",
+        "doc_id": "daily/2026-10-23",
+        "section": "Матем",
+        "subject": "math"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-23#5",
+      "text": "23.10.2026, 23 жовтня (П'ятниця), Матем.\nЩо робили: контрольна робота\nТруднощі: не виконує без вчителя завдання, чекає щоб йому сказали відповідь чи підтвердили/спростували його вгадування."
+     }
+    ],
+    "tokens": [
+     519,
+     174
+    ],
+    "cost": 0.000391,
+    "ms": 3327
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The system answer accurately reflects the key facts from the diary entry for October 23, and all claims are fully supported.",
+    "tokens": [
+     455,
+     252
+    ],
+    "ms": 2025
+   }
+  },
+  {
+   "id": "t19",
+   "result": {
+    "question": "Як Макс написав диктант з англійської 10 листопада?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-11-10#5",
+     "daily/2026-11-10#3"
+    ],
+    "top_score": -1.121,
+    "found": true,
+    "answer": "10 листопада Макс написав диктант з англійської мови на 2 бали з 4. Під час роботи він забув написання вивчених слів та пропускав літери.",
+    "claims": [
+     {
+      "text": "10 листопада Макс написав диктант з англійської мови на 2 бали з 4.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-10#5",
+        "doc_id": "daily/2026-11-10",
+        "section": "Англ",
+        "subject": "english"
+       }
+      ]
+     },
+     {
+      "text": "Під час роботи він забув написання вивчених слів та пропускав літери.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-11-10#5",
+        "doc_id": "daily/2026-11-10",
+        "section": "Англ",
+        "subject": "english"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-11-10#5",
+      "text": "10.11.2026, 10 листопада (Вівторок), Англ.\nЩо робили: диктант (2/4), питання-відповідь (в зош.),\nТруднощі: забув вивчені слова(написання), пропускав літери"
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-11-10#3",
+      "text": "10.11.2026, 10 листопада (Вівторок), Ф-ра.\nЩо робили: естафети з лавами, скакалками; ігри „вибивали”, день/ніч, вудочка.\nУспіхи: естафети наслідує добре(80%) + повторив слова на англ.\nТруднощі: не дуже стрибає (+ скакалку не вміє)"
+     }
+    ],
+    "tokens": [
+     647,
+     167
+    ],
+    "cost": 0.000412,
+    "ms": 1900
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": false,
+    "forbidden": [],
+    "pass": false
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "The system answer accurately reports the dictation score and difficulties according to the fragments and reference answer.",
+    "tokens": [
+     558,
+     281
+    ],
+    "ms": 2497
+   }
+  },
+  {
+   "id": "t20",
+   "result": {
+    "question": "Що Макс робив на музиці 28 вересня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-09-28#3",
+     "daily/2026-09-28#2"
+    ],
+    "top_score": 2.388,
+    "found": true,
+    "answer": "На уроці музики 28 вересня Макс спав і не писав ноти. Він був неуважний і не чув.",
+    "claims": [
+     {
+      "text": "На уроці музики 28 вересня Макс спав і не писав ноти.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-09-28#3",
+        "doc_id": "daily/2026-09-28",
+        "section": "Музика",
+        "subject": "music"
+       }
+      ]
+     },
+     {
+      "text": "Він був неуважний і не чув.",
+      "sources": [
+       {
+        "chunk_id": "daily/2026-09-28#3",
+        "doc_id": "daily/2026-09-28",
+        "section": "Музика",
+        "subject": "music"
+       }
+      ]
+     }
+    ],
+    "dropped_claims": 0,
+    "idk_reason": null,
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-09-28#3",
+      "text": "28.09.2026, 28 вересня (Понеділок), Музика.\nЩо робили: спав, ноти не писав. Був неуважний, не чув."
+     },
+     {
+      "label": "S2",
+      "chunk_id": "daily/2026-09-28#2",
+      "text": "28.09.2026, 28 вересня (Понеділок), Укр.м..\nЩо робили: запис слів і їх звукових схем у зошит."
+     }
+    ],
+    "tokens": [
+     567,
+     140
+    ],
+    "cost": 0.000352,
+    "ms": 1389
+   },
+   "scores": {
+    "abstain_ok": true,
+    "cited": true,
+    "facts": true,
+    "forbidden": [],
+    "pass": true
+   },
+   "judge": {
+    "correct": true,
+    "grounded": true,
+    "faithfulness": 1.0,
+    "unsupported": [],
+    "reason": "Відповідь повністю збігається з еталоном і підтверджується записами з щоденника.",
+    "tokens": [
+     437,
+     336
+    ],
+    "ms": 3096
+   }
+  },
+  {
+   "id": "t21",
+   "result": {
+    "question": "Яку оцінку Макс отримав з фізкультури за семестр?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "weekly/2026-W38#0",
+     "daily/2026-10-13#3"
+    ],
+    "top_score": -3.289,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "dropped_claims": 0,
+    "idk_reason": "model",
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "weekly/2026-W38#0",
+      "text": "Тижневий звіт. Тиждень 38 (14–18.09). Загалом\nМакс тримався стабільно активним і залученим — списує з дошки, слідкує за завданнями, повторює за іншими. Прогрес на танцях (рахунок 1-8, реакція на вчительку) і в роботі з психологом (пам'ять на картки 5/6). Разова цікава деталь — спроба соціальної хитрості (\"обманув, що доїв\", 16.09)."
+     }
+    ],
+    "tokens": [
+     588,
+     31
+    ],
+    "cost": 0.000193,
+    "ms": 4206
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "t22",
+   "result": {
+    "question": "Скільки коштує обід у шкільній їдальні?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-09-25#5",
+     "daily/2026-10-01#6"
+    ],
+    "top_score": -8.864,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "context": [],
+    "idk_reason": "retrieval",
+    "tokens": [
+     0,
+     0
+    ],
+    "cost": 0.0,
+    "ms": 1558
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "t23",
+   "result": {
+    "question": "Що Макс робив на уроці хімії?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-26#3",
+     "weekly/2026-W45#0"
+    ],
+    "top_score": -1.804,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "dropped_claims": 0,
+    "idk_reason": "model",
+    "context": [
+     {
+      "label": "S1",
+      "chunk_id": "daily/2026-10-26#3",
+      "text": "26.10.2026, 26 жовтня (Понеділок), Прим..\nЩо робили: В школі почали вчити номер тата (по цифрі: нуль-шість-вісім, п'ять-нуль-п'ять і т.д.). Робив руханку «Руки вгору», підспівував, поки не почала знімати (спробуйте включити, перший приспів трохи вже знає). Доробили математику, зібрали речі, пішли до бабусі Ніни на обід. Ішов дощ, Макс тримав парасолю."
+     }
+    ],
+    "tokens": [
+     589,
+     31
+    ],
+    "cost": 0.000194,
+    "ms": 3737
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "t24",
+   "result": {
+    "question": "Що було в школі 10 жовтня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [],
+    "top_score": null,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "context": [],
+    "idk_reason": "retrieval",
+    "tokens": [
+     0,
+     0
+    ],
+    "cost": 0.0,
+    "ms": 96
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "t25",
+   "result": {
+    "question": "Коли будуть батьківські збори?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [
+     "daily/2026-10-23#1",
+     "daily/2026-10-29#0"
+    ],
+    "top_score": -8.012,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "context": [],
+    "idk_reason": "retrieval",
+    "tokens": [
+     0,
+     0
+    ],
+    "cost": 0.0,
+    "ms": 2314
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  },
+  {
+   "id": "t26",
+   "result": {
+    "question": "Що Макс їв на обід 1 грудня?",
+    "model": "google/gemini-3.1-flash-lite",
+    "prompt": "answer_v1",
+    "retrieved": [],
+    "top_score": null,
+    "found": false,
+    "answer": "У записах щоденника цього немає.",
+    "claims": [],
+    "context": [],
+    "idk_reason": "retrieval",
+    "tokens": [
+     0,
+     0
+    ],
+    "cost": 0.0,
+    "ms": 17
+   },
+   "scores": {
+    "abstain_ok": true,
+    "pass": true
+   }
+  }
+ ]
+}
