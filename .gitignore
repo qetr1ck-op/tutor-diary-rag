@@ -5,3 +5,14 @@ data/raw/
 .models/
 .DS_Store
 .cache/
+
+# local notes workspace, not part of the project
+/.claude/
+/MISSION.md
+/RESOURCES.md
+/NOTES.md
+/GLOSSARY.md
+/lessons/
+/reference/
+/learning-records/
+/assets/
