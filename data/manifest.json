@@ -1,8 +1,8 @@
 {
- "dataset_version": "dc16ce2da4c25aea",
+ "dataset_version": "6ebd74bc147f9634",
  "pipeline_version": "ingest-v1",
  "ocr": "google/gemini-3.7-flash / ocr_v1",
- "created_at": "2026-11-14T13:06:48+00:00",
+ "created_at": "2026-12-02T07:35:59+00:00",
  "docs": {
   "daily/2026-09-14": {
    "type": "daily",
@@ -190,6 +190,42 @@
    "raw_hash": "bc97f1080716ce66",
    "doc_hash": "6158709ac9b31c98",
    "chunks": 3
+  },
+  "notes/2026-11-12": {
+   "type": "notes",
+   "format": "md",
+   "date": "2026-11-12",
+   "sources": [
+    "synthetic/notes-2026-11-12.md"
+   ],
+   "raw_hash": "b7c2d6afc424a5b6",
+   "doc_hash": "b7c2d6afc424a5b6",
+   "chunks": 1,
+   "synthetic": true
+  },
+  "rules/2026-09-01": {
+   "type": "rules",
+   "format": "md",
+   "date": "2026-09-01",
+   "sources": [
+    "synthetic/rules-2026-09-01.md"
+   ],
+   "raw_hash": "bf6325f9d3f1cf1d",
+   "doc_hash": "bf6325f9d3f1cf1d",
+   "chunks": 2,
+   "synthetic": true
+  },
+  "rules/2026-11-03": {
+   "type": "rules",
+   "format": "md",
+   "date": "2026-11-03",
+   "sources": [
+    "synthetic/rules-2026-11-03.md"
+   ],
+   "raw_hash": "95b1d950258653b1",
+   "doc_hash": "95b1d950258653b1",
+   "chunks": 2,
+   "synthetic": true
   },
   "daily/2026-09-02": {
    "type": "daily",
@@ -812,10 +848,10 @@
    "max_tokens": 406
   },
   "fixed_200_40": {
-   "chunks": 258,
+   "chunks": 262,
    "cut_rows": 215,
    "mixed_lessons": 181,
-   "avg_tokens": 184,
+   "avg_tokens": 183,
    "max_tokens": 200
   }
  }

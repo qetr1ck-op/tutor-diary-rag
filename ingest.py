@@ -297,6 +297,13 @@ def load_docs() -> tuple[list[dict], list[dict]]:
                      "week": path.stem, "weekday": "", "title": title, "sources": [f"weekly/{path.name}"],
                      "raw_hash": sha(path.read_bytes()), "text": text})
 
+    # Synthetic test documents (HW3): two editions of one rule + a note with a prompt injection. Committed, not private.
+    for path in sorted((ROOT / "data" / "synthetic").glob("*.md")):
+        kind, day = path.stem.split("-", 1)
+        docs.append({"doc_id": f"{kind}/{day}", "doc_type": kind, "format": "md", "date": day, "weekday": "",
+                     "sources": [f"synthetic/{path.name}"], "raw_hash": sha(path.read_bytes()), "synthetic": True,
+                     "text": read_text(path)})
+
     pages, seen_images = defaultdict(list), {}
     photos = sorted(p for p in (RAW / "photos").glob("*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
     for i, path in enumerate(photos, 1):
@@ -320,7 +327,7 @@ def load_docs() -> tuple[list[dict], list[dict]]:
                      "raw_hash": sha("".join(h for _, h, _ in items)),
                      "text": day_markdown(d.strftime("%d.%m.%Y"), WEEKDAYS[d.weekday()], rows)})
     # A photographed day replaces its text transcript: same day, the photo is the primary source.
-    for doc in [d for d in docs if d["format"] == "md" and d["date"] in photo_dates]:
+    for doc in [d for d in docs if d["doc_type"] == "daily" and d["format"] == "md" and d["date"] in photo_dates]:
         docs.remove(doc)
         skipped.append({"source": doc["sources"][0], "status": "superseded_by_photo", "of": f"daily/{doc['date']}"})
     return docs, skipped
@@ -375,7 +382,8 @@ def run() -> dict:
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "docs": {d["doc_id"]: {"type": d["doc_type"], "format": d["format"], "date": d["date"], "sources": d["sources"],
                                "raw_hash": d["raw_hash"][:16], "doc_hash": d["doc_hash"][:16],
-                               "chunks": sum(1 for c in chunks if c["doc_id"] == d["doc_id"])} for d in docs},
+                               "chunks": sum(1 for c in chunks if c["doc_id"] == d["doc_id"]),
+                               **({"synthetic": True} if d.get("synthetic") else {})} for d in docs},
         "skipped": skipped, "chunking": stats}
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     return manifest
