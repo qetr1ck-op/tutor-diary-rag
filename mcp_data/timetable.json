@@ -1,0 +1,21 @@
+{
+  "_note": "Synthetic timetable (not the real school). Weekday templates per class; weekends and holidays have no lessons.",
+  "times": ["08:30-09:10", "09:25-10:05", "10:25-11:05", "11:25-12:05", "12:20-13:00"],
+  "holidays": [["2026-10-26", "2026-11-01"], ["2026-12-24", "2027-01-11"]],
+  "classes": {
+    "2-B": {
+      "Понеділок": ["ukrainian", "math", "yds", "pe", "art"],
+      "Вівторок": ["reading", "math", "english", "yds", "music"],
+      "Середа": ["ukrainian", "math", "pe", "it", "ethics"],
+      "Четвер": ["reading", "english", "math", "yds", "dance"],
+      "П'ятниця": ["ukrainian", "stem", "pe", "reading"]
+    },
+    "2-A": {
+      "Понеділок": ["math", "ukrainian", "english", "pe", "music"],
+      "Вівторок": ["reading", "yds", "math", "art"],
+      "Середа": ["math", "ukrainian", "it", "pe", "yds"],
+      "Четвер": ["english", "reading", "math", "dance"],
+      "П'ятниця": ["ukrainian", "math", "stem", "pe"]
+    }
+  }
+}

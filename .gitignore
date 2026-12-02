@@ -16,3 +16,6 @@ data/raw/
 /reference/
 /learning-records/
 /assets/
+
+# agent runtime: outbox, memory
+state/

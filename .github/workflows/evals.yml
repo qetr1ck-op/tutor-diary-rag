@@ -31,6 +31,8 @@ jobs:
         run: |
           python test_ingest.py
           python evals.py --lint
+          python test_agent.py
+          python agent_evals.py --lint
       - name: Retrieval eval + gate
         run: python search.py --gate
       - name: Answer evals + judge + gate

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 steps = []
 if (ROOT / "data" / "raw" / "transcripts.csv").exists():
     steps += [["prepare.py"], ["ingest.py"]]
-steps += [["test_ingest.py"], ["evals.py", "--lint"], ["search.py", "--gate"], ["evals.py", "--judge", "--gate"]]
+steps += [["test_ingest.py"], ["test_agent.py"], ["agent_evals.py", "--lint"], ["evals.py", "--lint"], ["search.py", "--gate"], ["evals.py", "--judge", "--gate"]]
 
 for step in steps:
     print(f"\n==> python {' '.join(step)}", flush=True)
