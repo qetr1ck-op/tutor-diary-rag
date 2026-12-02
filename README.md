@@ -30,6 +30,8 @@ cp .env.example .env              # OPENROUTER_API_KEY
 python agent.py                   # чат; MCP-сервер агент запускає сам як subprocess
 ```
 
+**Одна команда для агента: `python agent.py`.** Вона ж запускає MCP-сервер. `python main.py` лишається командою для всіх безкоштовних перевірок (зокрема агента) і evals HW2.
+
 | Команда | Що робить |
 |---|---|
 | `python agent.py` | чат: `/good`, `/bad`, `/fix <виправлення>`, `/remember <факт>`, `/quit` |

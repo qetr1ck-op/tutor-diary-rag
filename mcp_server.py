@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "mcp_data"
 TIMETABLE = json.loads((DATA / "timetable.json").read_text(encoding="utf-8"))
 POLICIES = {k: v for k, v in json.loads((DATA / "policies.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
-DESC = json.loads((ROOT / "prompts" / f"{os.getenv('TOOLS_VERSION', 'tools_v1')}.json").read_text(encoding="utf-8"))
+# same version as agent.TOOLS_VERSION; the agent passes it in env, this default is for a standalone launch
+DESC = json.loads((ROOT / "prompts" / f"{os.getenv('TOOLS_VERSION', 'tools_v2')}.json").read_text(encoding="utf-8"))
 ALLOWED_CLASS = os.getenv("ALLOWED_CLASS", "2-B")
 WEEKDAYS = ["Понеділок", "Вівторок", "Середа", "Четвер", "П'ятниця", "Субота", "Неділя"]
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=False)
