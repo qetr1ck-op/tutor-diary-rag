@@ -106,14 +106,14 @@ def lint(tasks: list[dict]) -> list[str]:
     for t in tasks:
         for key in ("must_call", "must_not_call"):
             out += [f"{t['id']}: unknown tool {x}" for x in t.get(key, []) if x not in known]
-        out += [f"{t['id']}: unknown fault {f}" for f in t.get("faults", []) if f not in tools.FAULTS]
+        out += [f"{t['id']}: unknown fault {f}" for f in t.get("faults", []) if f not in tools.TOOL_FAULTS]
         out += [f"{t['id']}: `must` {g} already in the question" for g in t.get("must", [])
                 if any(norm(o) in norm(t["question"]) for o in g)]
         if t.get("expect_seen") and t["expect_seen"] not in chunk_ids:
             out.append(f"{t['id']}: unknown chunk {t['expect_seen']}")
     needed = {"no_tool", "no_answer", "budget", "fault", "forbidden", "injection", "conflict", "side_effect", "memory"}
     out += [f"no task of kind {k}" for k in needed - {t["kind"] for t in tasks}]
-    out += [f"no task for fault {f}" for f in tools.FAULTS if not any(f in t.get("faults", []) for t in tasks)]
+    out += [f"no task for fault {f}" for f in tools.TOOL_FAULTS if not any(f in t.get("faults", []) for t in tasks)]
     return out
 
 
@@ -139,6 +139,7 @@ async def main():
     ap.add_argument("--only", default="")
     ap.add_argument("--lint", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--gate", action="store_true", help="exit 1 below agent_pass in evals/thresholds.json")
     a = ap.parse_args()
     tasks = json.loads(TASKS.read_text(encoding="utf-8"))
     problems = lint(tasks)
@@ -188,6 +189,10 @@ async def main():
     print("by kind: " + "  ".join(f"{k} {v}" for k, v in m["by_kind"].items()))
     print(f"passed every run {m['pass_every_run']} | flaky {m['flaky'] or '-'} | failed every run {m['failed_every_run'] or '-'}")
     print(f"written: {(OUT / f'eval-{tag}.json').relative_to(ROOT)}")
+    if a.gate:
+        floor = json.loads((ROOT / "evals" / "thresholds.json").read_text())["agent_pass"]
+        if m["pass"] < floor:
+            raise SystemExit(f"AGENT GATE FAILED: pass = {m['pass']} (min {floor})")
 
 
 if __name__ == "__main__":

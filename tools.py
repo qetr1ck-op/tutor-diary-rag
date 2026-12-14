@@ -13,6 +13,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+import obs
+
 ROOT = Path(__file__).resolve().parent
 STATE = Path(os.getenv("AGENT_STATE", ROOT / "state"))   # outbox + memory, gitignored
 
@@ -109,7 +111,10 @@ def search_diary(a: SearchArgs, k: int = 5) -> dict:
                                  "subject": a.subject, "doc_type": a.doc_type}.items() if v}
     flt = {**(query_dates(a.query) or query_recency(a.query, r.latest)), **flt}
     # Same as Retriever.search, but every candidate is reranked so we know how many relevant ones did not fit in k.
-    ranked = rerank(a.query, r.hybrid(a.query, flt, CANDIDATES), k=CANDIDATES)
+    with obs.Span("retrieve"):
+        candidates = r.hybrid(a.query, flt, CANDIDATES)
+    with obs.Span("rerank"):
+        ranked = rerank(a.query, candidates, k=CANDIDATES)
     relevant = sum(h["score"] >= MIN_SCORE for h in ranked)
     return {"hits": [{"chunk_id": h["chunk_id"], "date": h["date"], "section": h["section"], "text": h["text"]}
                      for h in ranked[:k]], "more": relevant > k}
@@ -135,7 +140,9 @@ class Transient(Exception):
     """429 / 503 from a service: safe to retry a read-only call."""
 
 
-FAULTS = ("timeout", "429", "503", "schema")
+TOOL_FAULTS = ("timeout", "429", "503", "schema")
+LLM_FAULTS = ("llm503", "llm_timeout", "gateway_down")   # the model provider (agent.LLM), covered by test_api.py
+FAULTS = TOOL_FAULTS + LLM_FAULTS
 
 
 def parse_faults(spec: str | None) -> set[str]:
