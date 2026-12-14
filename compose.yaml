@@ -1,0 +1,33 @@
+# docker compose up       -> API on localhost:8000, Redis inside
+# First start downloads the embedder and the reranker into the `models` volume (a few minutes), later starts are fast.
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - models:/app/.cache
+      - ./logs:/app/logs          # trace.jsonl and alerts.log, readable from the host
+      - state:/app/state          # the outbox of confirmed messages
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      start_period: 600s          # the first start waits for the model download
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    # Cache, limits, budgets, jobs and history: losing them on restart is acceptable, so no persistence.
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "256mb", "--maxmemory-policy", "volatile-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+volumes:
+  models:
+  state:

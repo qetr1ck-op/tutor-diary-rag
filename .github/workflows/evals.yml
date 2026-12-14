@@ -1,15 +1,51 @@
-# Evals on every push and pull request. Fails when retrieval or answer metrics drop below evals/thresholds.json.
+# Three jobs on every push and pull request:
+#   test   - offline: unit/API tests (fake model via dependency_overrides, fakeredis), lints, guardrail cases.
+#            No secrets, no model calls, no model downloads.
+#   docker - the image builds and compose.yaml is valid.
+#   evals  - retrieval gate (downloads the embedder/reranker, cached), then answer and agent gates against
+#            evals/thresholds.json. Model calls need the repo secret OPENROUTER_API_KEY
+#            (Settings -> Secrets and variables -> Actions); without it those steps are skipped.
 # Runs on the committed, anonymized data/chunks.jsonl: no OCR and no raw data in CI.
-# Answer evals need the repo secret OPENROUTER_API_KEY (Settings -> Secrets and variables -> Actions);
-# without it that step is skipped and only the free offline + retrieval checks run.
-name: evals
+name: ci
 
 on:
   push:
   pull_request:
 
 jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Offline checks
+        env:
+          OPENROUTER_API_KEY: ""      # proves the tests never need it
+        run: |
+          python -m pytest test_api.py -q
+          python test_agent.py
+          python test_ingest.py
+          python guardrails.py --eval
+          python evals.py --lint
+          python agent_evals.py --lint
+
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: compose.yaml is valid
+        run: cp .env.example .env && docker compose config -q
+      - name: image builds
+        run: docker build -t tutor-agent .
+
   evals:
+    needs: test
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -27,17 +63,14 @@ jobs:
           path: .cache
           key: models-${{ hashFiles('search.py', 'data/chunks.jsonl') }}
           restore-keys: models-
-      - name: Offline checks (no key, no cost)
-        run: |
-          python test_ingest.py
-          python evals.py --lint
-          python test_agent.py
-          python agent_evals.py --lint
       - name: Retrieval eval + gate
         run: python search.py --gate
       - name: Answer evals + judge + gate
         if: env.OPENROUTER_API_KEY != ''
         run: python evals.py --judge --gate
+      - name: Agent evals + gate (~$0.04)
+        if: env.OPENROUTER_API_KEY != ''
+        run: python agent_evals.py --runs 1 --tag ci --gate
       - uses: actions/upload-artifact@v7
         if: always()
         with:
