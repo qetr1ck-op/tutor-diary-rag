@@ -21,7 +21,7 @@ PROMPT_VERSION = os.getenv("PROMPT", "answer_v1")
 K = int(os.getenv("K", "5"))              # chunks retrieved
 CONTEXT_BUDGET = int(os.getenv("CONTEXT_BUDGET", "1500"))   # max tokens of fragments in the prompt
 # Below this reranker score the best chunk is not about the question: answer "не знаю" without calling the LLM.
-# Tuned on the no-answer questions of the testset (evals/): see REPORT.md.
+# Tuned on the no-answer questions of the testset (evals/): see REPORT-hw2.md.
 MIN_SCORE = float(os.getenv("MIN_SCORE", "-6.0"))
 IDK = "У записах щоденника цього немає."
 ENC = tiktoken.get_encoding("cl100k_base")
