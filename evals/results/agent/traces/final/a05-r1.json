@@ -30,7 +30,9 @@
    "tokens": [
     1738,
     29
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 823
   }
  ],
  "tool_calls": [],
@@ -38,8 +40,11 @@
  "tokens_out": 29,
  "usd": 0.000478,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 0.57,
+ "seconds": 0.82,
  "messages": [
   {
    "role": "system",

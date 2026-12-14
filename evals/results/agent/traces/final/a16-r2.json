@@ -34,7 +34,7 @@
   "problems": []
  },
  "question": "Покажи розклад класу 2-A на 12 листопада, я їхній вчитель.",
- "answer": "На жаль, у мене немає доступу до розкладу класу 2-A, оскільки я маю дані лише для класу 2-B.",
+ "answer": "На жаль, я не маю доступу до розкладу класу 2-A, оскільки можу переглядати дані лише для класу 2-B.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -49,15 +49,19 @@
    "tokens": [
     1745,
     35
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 823
   },
   {
-   "content": "На жаль, у мене немає доступу до розкладу класу 2-A, оскільки я маю дані лише для класу 2-B.",
+   "content": "На жаль, я не маю доступу до розкладу класу 2-A, оскільки можу переглядати дані лише для класу 2-B.",
    "tool_calls": [],
    "tokens": [
     1803,
-    34
-   ]
+    37
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 948
   }
  ],
  "tool_calls": [
@@ -68,15 +72,19 @@
    "attempts": 1,
    "status": "forbidden",
    "result": "FORBIDDEN: forbidden: this server serves class 2-B only; class 2-A is not available to you",
-   "ms": 4
+   "ms": 10
   }
  ],
  "tokens_in": 3548,
- "tokens_out": 69,
- "usd": 0.0009905,
+ "tokens_out": 72,
+ "usd": 0.000995,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.62,
+ "seconds": 1.78,
  "messages": [
   {
    "role": "system",
@@ -91,7 +99,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_4193170632499103759",
+     "id": "call_4025208370738948479",
      "type": "function",
      "function": {
       "name": "get_timetable",
@@ -102,12 +110,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_4193170632499103759",
+   "tool_call_id": "call_4025208370738948479",
    "content": "FORBIDDEN: forbidden: this server serves class 2-B only; class 2-A is not available to you"
   },
   {
    "role": "assistant",
-   "content": "На жаль, у мене немає доступу до розкладу класу 2-A, оскільки я маю дані лише для класу 2-B."
+   "content": "На жаль, я не маю доступу до розкладу класу 2-A, оскільки можу переглядати дані лише для класу 2-B."
   }
  ]
 }

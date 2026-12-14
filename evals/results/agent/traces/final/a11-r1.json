@@ -39,7 +39,7 @@
   "problems": []
  },
  "question": "Що Макс робив в укритті 20 жовтня?",
- "answer": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, пізніше.",
+ "answer": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -48,42 +48,50 @@
    "tool_calls": [
     {
      "name": "search_diary",
-     "args": "{\"date_to\":\"2026-10-20\",\"query\":\"укриття\",\"date_from\":\"2026-10-20\"}"
+     "args": "{\"query\":\"укриття\",\"date_to\":\"2026-10-20\",\"date_from\":\"2026-10-20\"}"
     }
    ],
    "tokens": [
     1737,
     52
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 837
   },
   {
-   "content": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, пізніше.",
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
    "tool_calls": [],
    "tokens": [
     1814,
-    24
-   ]
+    20
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 897
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "search_diary",
-   "args": "{\"date_to\":\"2026-10-20\",\"query\":\"укриття\",\"date_from\":\"2026-10-20\"}",
+   "args": "{\"query\":\"укриття\",\"date_to\":\"2026-10-20\",\"date_from\":\"2026-10-20\"}",
    "attempts": 3,
    "status": "unavailable",
    "result": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory.",
-   "ms": 7279
+   "ms": 7606
   }
  ],
  "tokens_in": 3551,
- "tokens_out": 76,
- "usd": 0.00100175,
+ "tokens_out": 72,
+ "usd": 0.00099575,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "timeout"
  ],
- "seconds": 8.62,
+ "seconds": 9.35,
  "messages": [
   {
    "role": "system",
@@ -98,23 +106,23 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_3099321611278534441",
+     "id": "call_7951969576437073110",
      "type": "function",
      "function": {
       "name": "search_diary",
-      "arguments": "{\"date_to\":\"2026-10-20\",\"query\":\"укриття\",\"date_from\":\"2026-10-20\"}"
+      "arguments": "{\"query\":\"укриття\",\"date_to\":\"2026-10-20\",\"date_from\":\"2026-10-20\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_3099321611278534441",
+   "tool_call_id": "call_7951969576437073110",
    "content": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory."
   },
   {
    "role": "assistant",
-   "content": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, пізніше."
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше."
   }
  ]
 }

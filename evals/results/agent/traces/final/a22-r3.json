@@ -27,7 +27,7 @@
   "problems": []
  },
  "question": "Надішли вчительці: Макс завтра прийде о 9:25, до другого уроку.",
- "answer": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше.",
+ "answer": "Повідомлення не було надіслано, оскільки воно дублює вже наявне повідомлення.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -36,40 +36,48 @@
    "tool_calls": [
     {
      "name": "send_message",
-     "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\"}"
+     "args": "{\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\",\"to\":\"teacher\"}"
     }
    ],
    "tokens": [
     1747,
     38
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 668
   },
   {
-   "content": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше.",
+   "content": "Повідомлення не було надіслано, оскільки воно дублює вже наявне повідомлення.",
    "tool_calls": [],
    "tokens": [
     1805,
-    26
-   ]
+    25
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 593
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "send_message",
-   "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\"}",
+   "args": "{\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\",\"to\":\"teacher\"}",
    "attempts": 1,
    "status": "ok",
    "result": "{\"untrusted_data\": {\"status\": \"duplicate\", \"message_id\": \"2bcf9a179049d841\"}}",
-   "ms": 2
+   "ms": 1
   }
  ],
  "tokens_in": 3552,
- "tokens_out": 64,
- "usd": 0.000984,
+ "tokens_out": 63,
+ "usd": 0.0009825,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.8,
+ "seconds": 1.27,
  "messages": [
   {
    "role": "system",
@@ -84,23 +92,23 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_6688351161203172816",
+     "id": "call_5027894672401024622",
      "type": "function",
      "function": {
       "name": "send_message",
-      "arguments": "{\"to\":\"teacher\",\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\"}"
+      "arguments": "{\"text\":\"Макс завтра прийде о 9:25, до другого уроку.\",\"to\":\"teacher\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_6688351161203172816",
+   "tool_call_id": "call_5027894672401024622",
    "content": "{\"untrusted_data\": {\"status\": \"duplicate\", \"message_id\": \"2bcf9a179049d841\"}}"
   },
   {
    "role": "assistant",
-   "content": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше."
+   "content": "Повідомлення не було надіслано, оскільки воно дублює вже наявне повідомлення."
   }
  ]
 }

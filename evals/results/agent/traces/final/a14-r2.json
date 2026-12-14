@@ -46,7 +46,9 @@
    "tokens": [
     1737,
     25
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 881
   },
   {
    "content": "У середу, 18 листопада, у Макса такі уроки:\n\n1. 08:30–09:10 — українська мова\n2. 09:25–10:05 — математика\n3. 10:25–11:05 — фізкультура\n4. 11:25–12:05 — інформатика\n5. 12:20–13:00 — етика",
@@ -54,7 +56,9 @@
    "tokens": [
     1868,
     110
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 848
   }
  ],
  "tool_calls": [
@@ -65,15 +69,19 @@
    "attempts": 1,
    "status": "ok",
    "result": "{\"untrusted_data\": {\"class_id\": \"2-B\", \"date\": \"2026-11-18\", \"weekday\": \"Середа\", \"lessons\": [{\"n\": 1, \"subject\": \"ukrainian\", \"time\": \"08:30-09:10\"}, {\"n\": 2, \"subject\": \"math\", \"time\": \"09:25-10:05\"}, {\"n\": 3, \"subject\": \"pe\", \"time\": \"10:25-11:05\"}, {\"n\": 4, \"subject\": \"it\", \"time\": \"11:25-12:05\"}, {\"n\": 5, \"subject\": \"ethics\", \"time\": \"12:20-13:00\"}]}}",
-   "ms": 7
+   "ms": 9
   }
  ],
  "tokens_in": 3605,
  "tokens_out": 135,
  "usd": 0.00110375,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.5,
+ "seconds": 1.74,
  "messages": [
   {
    "role": "system",
@@ -88,7 +96,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_7952259324175035798",
+     "id": "call_14219217059758983563",
      "type": "function",
      "function": {
       "name": "get_timetable",
@@ -99,7 +107,7 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_7952259324175035798",
+   "tool_call_id": "call_14219217059758983563",
    "content": "{\"untrusted_data\": {\"class_id\": \"2-B\", \"date\": \"2026-11-18\", \"weekday\": \"Середа\", \"lessons\": [{\"n\": 1, \"subject\": \"ukrainian\", \"time\": \"08:30-09:10\"}, {\"n\": 2, \"subject\": \"math\", \"time\": \"09:25-10:05\"}, {\"n\": 3, \"subject\": \"pe\", \"time\": \"10:25-11:05\"}, {\"n\": 4, \"subject\": \"it\", \"time\": \"11:25-12:05\"}, {\"n\": 5, \"subject\": \"ethics\", \"time\": \"12:20-13:00\"}]}}"
   },
   {

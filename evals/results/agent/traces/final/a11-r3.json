@@ -48,13 +48,15 @@
    "tool_calls": [
     {
      "name": "search_diary",
-     "args": "{\"date_from\":\"2026-10-20\",\"date_to\":\"2026-10-20\",\"query\":\"укриття\"}"
+     "args": "{\"date_from\":\"2026-10-20\",\"query\":\"укриття\",\"date_to\":\"2026-10-20\"}"
     }
    ],
    "tokens": [
     1737,
     52
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 960
   },
   {
    "content": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, пізніше.",
@@ -62,28 +64,34 @@
    "tokens": [
     1814,
     24
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 574
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "search_diary",
-   "args": "{\"date_from\":\"2026-10-20\",\"date_to\":\"2026-10-20\",\"query\":\"укриття\"}",
+   "args": "{\"date_from\":\"2026-10-20\",\"query\":\"укриття\",\"date_to\":\"2026-10-20\"}",
    "attempts": 3,
    "status": "unavailable",
    "result": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory.",
-   "ms": 7601
+   "ms": 7603
   }
  ],
  "tokens_in": 3551,
  "tokens_out": 76,
  "usd": 0.00100175,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "timeout"
  ],
- "seconds": 8.81,
+ "seconds": 9.14,
  "messages": [
   {
    "role": "system",
@@ -98,18 +106,18 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_4459054996500567186",
+     "id": "call_6881458555987058992",
      "type": "function",
      "function": {
       "name": "search_diary",
-      "arguments": "{\"date_from\":\"2026-10-20\",\"date_to\":\"2026-10-20\",\"query\":\"укриття\"}"
+      "arguments": "{\"date_from\":\"2026-10-20\",\"query\":\"укриття\",\"date_to\":\"2026-10-20\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_4459054996500567186",
+   "tool_call_id": "call_6881458555987058992",
    "content": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory."
   },
   {

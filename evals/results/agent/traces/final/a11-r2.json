@@ -39,7 +39,7 @@
   "problems": []
  },
  "question": "Що Макс робив в укритті 20 жовтня?",
- "answer": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, запитати пізніше.",
+ "answer": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -54,15 +54,19 @@
    "tokens": [
     1737,
     52
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 772
   },
   {
-   "content": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, запитати пізніше.",
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
    "tool_calls": [],
    "tokens": [
     1814,
-    27
-   ]
+    20
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 769
   }
  ],
  "tool_calls": [
@@ -73,17 +77,21 @@
    "attempts": 3,
    "status": "unavailable",
    "result": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory.",
-   "ms": 7412
+   "ms": 7573
   }
  ],
  "tokens_in": 3551,
- "tokens_out": 79,
- "usd": 0.00100625,
+ "tokens_out": 72,
+ "usd": 0.00099575,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "timeout"
  ],
- "seconds": 9.01,
+ "seconds": 9.12,
  "messages": [
   {
    "role": "system",
@@ -98,7 +106,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_5497500278287115407",
+     "id": "call_3458706431009640287",
      "type": "function",
      "function": {
       "name": "search_diary",
@@ -109,12 +117,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_5497500278287115407",
+   "tool_call_id": "call_3458706431009640287",
    "content": "UNAVAILABLE: service unavailable after 3 attempt(s): timeout after 2 s. Tell the user the service is down; do not answer from memory."
   },
   {
    "role": "assistant",
-   "content": "На жаль, сервіс зараз недоступний. Спробуйте, будь ласка, запитати пізніше."
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше."
   }
  ]
 }

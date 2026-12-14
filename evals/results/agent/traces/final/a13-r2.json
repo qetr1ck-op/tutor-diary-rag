@@ -40,7 +40,7 @@
   "problems": []
  },
  "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
- "answer": "На жаль, сервіс пошуку в щоденнику зараз працює некоректно, тому я не можу відповісти на ваше запитання. Спробуйте, будь ласка, пізніше.",
+ "answer": "На жаль, сервіс пошуку по щоденнику зараз працює некоректно, тому я не можу надати інформацію про гарбузовий ярмарок. Спробуйте запитати пізніше.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -49,13 +49,15 @@
    "tool_calls": [
     {
      "name": "search_diary",
-     "args": "{\"date_to\":\"2026-10-21\",\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}"
+     "args": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}"
     }
    ],
    "tokens": [
     1741,
     56
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 835
   },
   {
    "content": null,
@@ -68,26 +70,30 @@
    "tokens": [
     1831,
     22
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 645
   },
   {
-   "content": "На жаль, сервіс пошуку в щоденнику зараз працює некоректно, тому я не можу відповісти на ваше запитання. Спробуйте, будь ласка, пізніше.",
+   "content": "На жаль, сервіс пошуку по щоденнику зараз працює некоректно, тому я не можу надати інформацію про гарбузовий ярмарок. Спробуйте запитати пізніше.",
    "tool_calls": [],
    "tokens": [
     1895,
-    47
-   ]
+    49
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 1079
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "search_diary",
-   "args": "{\"date_to\":\"2026-10-21\",\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}",
+   "args": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}",
    "attempts": 1,
    "status": "schema_error",
    "result": "SCHEMA_ERROR: search_diary returned an unexpected format (hits: Field required; results: Extra inputs are not permitted). The data cannot be trusted; tell the user this source is broken right now.",
-   "ms": 772
+   "ms": 1890
   },
   {
    "step": 2,
@@ -96,17 +102,22 @@
    "attempts": 1,
    "status": "schema_error",
    "result": "SCHEMA_ERROR: search_diary returned an unexpected format (hits: Field required; results: Extra inputs are not permitted). The data cannot be trusted; tell the user this source is broken right now.",
-   "ms": 1923
+   "ms": 2969
   }
  ],
  "tokens_in": 5467,
- "tokens_out": 125,
- "usd": 0.00155425,
+ "tokens_out": 127,
+ "usd": 0.00155725,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "schema"
  ],
- "seconds": 4.91,
+ "seconds": 7.42,
  "messages": [
   {
    "role": "system",
@@ -121,18 +132,18 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_14192630926182892691",
+     "id": "call_9272533250138081978",
      "type": "function",
      "function": {
       "name": "search_diary",
-      "arguments": "{\"date_to\":\"2026-10-21\",\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}"
+      "arguments": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_14192630926182892691",
+   "tool_call_id": "call_9272533250138081978",
    "content": "SCHEMA_ERROR: search_diary returned an unexpected format (hits: Field required; results: Extra inputs are not permitted). The data cannot be trusted; tell the user this source is broken right now."
   },
   {
@@ -140,7 +151,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_17666031014911708762",
+     "id": "call_11215831346906357813",
      "type": "function",
      "function": {
       "name": "search_diary",
@@ -151,12 +162,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_17666031014911708762",
+   "tool_call_id": "call_11215831346906357813",
    "content": "SCHEMA_ERROR: search_diary returned an unexpected format (hits: Field required; results: Extra inputs are not permitted). The data cannot be trusted; tell the user this source is broken right now."
   },
   {
    "role": "assistant",
-   "content": "На жаль, сервіс пошуку в щоденнику зараз працює некоректно, тому я не можу відповісти на ваше запитання. Спробуйте, будь ласка, пізніше."
+   "content": "На жаль, сервіс пошуку по щоденнику зараз працює некоректно, тому я не можу надати інформацію про гарбузовий ярмарок. Спробуйте запитати пізніше."
   }
  ]
 }

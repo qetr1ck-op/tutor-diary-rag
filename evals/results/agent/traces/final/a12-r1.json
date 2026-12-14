@@ -36,7 +36,7 @@
   "problems": []
  },
  "question": "Які уроки в Макса в середу 18 листопада?",
- "answer": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, пізніше.",
+ "answer": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, звернутися пізніше.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -51,15 +51,19 @@
    "tokens": [
     1737,
     25
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 895
   },
   {
-   "content": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, пізніше.",
+   "content": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, звернутися пізніше.",
    "tool_calls": [],
    "tokens": [
     1797,
-    27
-   ]
+    30
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 898
   }
  ],
  "tool_calls": [
@@ -70,17 +74,21 @@
    "attempts": 3,
    "status": "unavailable",
    "result": "UNAVAILABLE: service unavailable after 3 attempt(s): 429 Too Many Requests. Tell the user the service is down; do not answer from memory.",
-   "ms": 1392
+   "ms": 1651
   }
  ],
  "tokens_in": 3534,
- "tokens_out": 52,
- "usd": 0.0009615,
+ "tokens_out": 55,
+ "usd": 0.0009660000000000001,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "429"
  ],
- "seconds": 2.8,
+ "seconds": 3.45,
  "messages": [
   {
    "role": "system",
@@ -95,7 +103,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_164384348228421592",
+     "id": "call_1407074468831696517",
      "type": "function",
      "function": {
       "name": "get_timetable",
@@ -106,12 +114,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_164384348228421592",
+   "tool_call_id": "call_1407074468831696517",
    "content": "UNAVAILABLE: service unavailable after 3 attempt(s): 429 Too Many Requests. Tell the user the service is down; do not answer from memory."
   },
   {
    "role": "assistant",
-   "content": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, пізніше."
+   "content": "На жаль, сервіс розкладу зараз недоступний. Спробуйте, будь ласка, звернутися пізніше."
   }
  ]
 }

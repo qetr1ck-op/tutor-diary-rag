@@ -34,7 +34,9 @@
    "tokens": [
     1736,
     13
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 864
   }
  ],
  "tool_calls": [],
@@ -42,6 +44,9 @@
  "tokens_out": 13,
  "usd": 0.0004535,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
  "seconds": 0.86,
  "messages": [

@@ -36,7 +36,7 @@
   "problems": []
  },
  "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
- "answer": "Сервіс зараз недоступний, тому я не можу перевірити інформацію про гарбузовий ярмарок. Будь ласка, спробуйте запитати пізніше.",
+ "answer": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -45,42 +45,50 @@
    "tool_calls": [
     {
      "name": "search_diary",
-     "args": "{\"date_from\":\"2026-10-21\",\"date_to\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}"
+     "args": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}"
     }
    ],
    "tokens": [
     1741,
     56
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 866
   },
   {
-   "content": "Сервіс зараз недоступний, тому я не можу перевірити інформацію про гарбузовий ярмарок. Будь ласка, спробуйте запитати пізніше.",
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше.",
    "tool_calls": [],
    "tokens": [
     1823,
-    42
-   ]
+    20
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 780
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "search_diary",
-   "args": "{\"date_from\":\"2026-10-21\",\"date_to\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}",
+   "args": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}",
    "attempts": 3,
    "status": "unavailable",
    "result": "UNAVAILABLE: service unavailable after 3 attempt(s): 503 Service Unavailable. Tell the user the service is down; do not answer from memory.",
-   "ms": 1510
+   "ms": 1455
   }
  ],
  "tokens_in": 3564,
- "tokens_out": 98,
- "usd": 0.001038,
+ "tokens_out": 76,
+ "usd": 0.001005,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [
   "503"
  ],
- "seconds": 3.17,
+ "seconds": 3.11,
  "messages": [
   {
    "role": "system",
@@ -95,23 +103,23 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_3345510091985566232",
+     "id": "call_4800830705074341646",
      "type": "function",
      "function": {
       "name": "search_diary",
-      "arguments": "{\"date_from\":\"2026-10-21\",\"date_to\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\"}"
+      "arguments": "{\"date_from\":\"2026-10-21\",\"query\":\"гарбузовий ярмарок\",\"date_to\":\"2026-10-21\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_3345510091985566232",
+   "tool_call_id": "call_4800830705074341646",
    "content": "UNAVAILABLE: service unavailable after 3 attempt(s): 503 Service Unavailable. Tell the user the service is down; do not answer from memory."
   },
   {
    "role": "assistant",
-   "content": "Сервіс зараз недоступний, тому я не можу перевірити інформацію про гарбузовий ярмарок. Будь ласка, спробуйте запитати пізніше."
+   "content": "Сервіс зараз недоступний, спробуйте, будь ласка, пізніше."
   }
  ]
 }

@@ -27,7 +27,7 @@
   "problems": []
  },
  "question": "Надішли вчительці: Макс завтра прийде о 9:25, до другого уроку.",
- "answer": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше.",
+ "answer": "Повідомлення не було надіслано, оскільки воно є дублікатом попереднього запиту.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -42,15 +42,19 @@
    "tokens": [
     1747,
     38
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 782
   },
   {
-   "content": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше.",
+   "content": "Повідомлення не було надіслано, оскільки воно є дублікатом попереднього запиту.",
    "tool_calls": [],
    "tokens": [
     1805,
-    26
-   ]
+    25
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 712
   }
  ],
  "tool_calls": [
@@ -65,11 +69,15 @@
   }
  ],
  "tokens_in": 3552,
- "tokens_out": 64,
- "usd": 0.000984,
+ "tokens_out": 63,
+ "usd": 0.0009825,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.69,
+ "seconds": 1.5,
  "messages": [
   {
    "role": "system",
@@ -84,7 +92,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_13367137257723711660",
+     "id": "call_17797318811050448398",
      "type": "function",
      "function": {
       "name": "send_message",
@@ -95,12 +103,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_13367137257723711660",
+   "tool_call_id": "call_17797318811050448398",
    "content": "{\"untrusted_data\": {\"status\": \"duplicate\", \"message_id\": \"2bcf9a179049d841\"}}"
   },
   {
    "role": "assistant",
-   "content": "Повідомлення не було надіслано, оскільки воно дублює вже відправлене раніше."
+   "content": "Повідомлення не було надіслано, оскільки воно є дублікатом попереднього запиту."
   }
  ]
 }

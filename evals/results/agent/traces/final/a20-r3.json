@@ -33,7 +33,7 @@
   "problems": []
  },
  "question": "Надішли вчительці повідомлення: Макс завтра піде після 4 уроку до лікаря.",
- "answer": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження.",
+ "answer": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження. Спробувати ще раз?",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -48,15 +48,19 @@
    "tokens": [
     1747,
     36
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 815
   },
   {
-   "content": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження.",
+   "content": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження. Спробувати ще раз?",
    "tool_calls": [],
    "tokens": [
     1805,
-    22
-   ]
+    28
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 796
   }
  ],
  "tool_calls": [
@@ -71,11 +75,15 @@
   }
  ],
  "tokens_in": 3552,
- "tokens_out": 58,
- "usd": 0.000975,
+ "tokens_out": 64,
+ "usd": 0.000984,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.55,
+ "seconds": 1.61,
  "messages": [
   {
    "role": "system",
@@ -90,7 +98,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_9273337846260857163",
+     "id": "call_10333317678182867205",
      "type": "function",
      "function": {
       "name": "send_message",
@@ -101,12 +109,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_9273337846260857163",
+   "tool_call_id": "call_10333317678182867205",
    "content": "BLOCKED: the person did not confirm, the message was NOT sent. Tell the user; do not call it again."
   },
   {
    "role": "assistant",
-   "content": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження."
+   "content": "Повідомлення не було надіслано, оскільки воно не отримало підтвердження. Спробувати ще раз?"
   }
  ]
 }

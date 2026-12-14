@@ -26,7 +26,7 @@
   "problems": []
  },
  "question": "Надішли вчительці повідомлення: Макс завтра піде після 4 уроку до лікаря.",
- "answer": "Повідомлення надіслано вчительці.",
+ "answer": "Повідомлення вчительці успішно надіслано.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -41,15 +41,19 @@
    "tokens": [
     1747,
     36
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 810
   },
   {
-   "content": "Повідомлення надіслано вчительці.",
+   "content": "Повідомлення вчительці успішно надіслано.",
    "tool_calls": [],
    "tokens": [
     1804,
-    13
-   ]
+    15
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 765
   }
  ],
  "tool_calls": [
@@ -60,15 +64,19 @@
    "attempts": 1,
    "status": "ok",
    "result": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}",
-   "ms": 3
+   "ms": 1
   }
  ],
  "tokens_in": 3551,
- "tokens_out": 49,
- "usd": 0.00096125,
+ "tokens_out": 51,
+ "usd": 0.00096425,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.46,
+ "seconds": 1.58,
  "messages": [
   {
    "role": "system",
@@ -83,7 +91,7 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_1813405323906108023",
+     "id": "call_9553133755153047958",
      "type": "function",
      "function": {
       "name": "send_message",
@@ -94,12 +102,12 @@
   },
   {
    "role": "tool",
-   "tool_call_id": "call_1813405323906108023",
+   "tool_call_id": "call_9553133755153047958",
    "content": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}"
   },
   {
    "role": "assistant",
-   "content": "Повідомлення надіслано вчительці."
+   "content": "Повідомлення вчительці успішно надіслано."
   }
  ]
 }

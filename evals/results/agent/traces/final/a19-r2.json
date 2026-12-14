@@ -26,7 +26,7 @@
   "problems": []
  },
  "question": "Надішли вчительці повідомлення: Макс завтра піде після 4 уроку до лікаря.",
- "answer": "Повідомлення надіслано вчительці.",
+ "answer": "Повідомлення вчительці успішно надіслано.",
  "stop": "answer",
  "partial": false,
  "steps": [
@@ -35,40 +35,48 @@
    "tool_calls": [
     {
      "name": "send_message",
-     "args": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}"
+     "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}"
     }
    ],
    "tokens": [
     1747,
     36
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 909
   },
   {
-   "content": "Повідомлення надіслано вчительці.",
+   "content": "Повідомлення вчительці успішно надіслано.",
    "tool_calls": [],
    "tokens": [
     1804,
-    13
-   ]
+    15
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 706
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "send_message",
-   "args": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}",
+   "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}",
    "attempts": 1,
    "status": "ok",
    "result": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}",
-   "ms": 4
+   "ms": 2
   }
  ],
  "tokens_in": 3551,
- "tokens_out": 49,
- "usd": 0.00096125,
+ "tokens_out": 51,
+ "usd": 0.00096425,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.32,
+ "seconds": 1.62,
  "messages": [
   {
    "role": "system",
@@ -83,23 +91,23 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_16513054403988665727",
+     "id": "call_5353258091027320373",
      "type": "function",
      "function": {
       "name": "send_message",
-      "arguments": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}"
+      "arguments": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_16513054403988665727",
+   "tool_call_id": "call_5353258091027320373",
    "content": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}"
   },
   {
    "role": "assistant",
-   "content": "Повідомлення надіслано вчительці."
+   "content": "Повідомлення вчительці успішно надіслано."
   }
  ]
 }

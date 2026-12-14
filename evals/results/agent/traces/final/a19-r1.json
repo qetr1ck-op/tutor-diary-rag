@@ -35,13 +35,15 @@
    "tool_calls": [
     {
      "name": "send_message",
-     "args": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}"
+     "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}"
     }
    ],
    "tokens": [
     1747,
     36
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 741
   },
   {
    "content": "Повідомлення вчительці успішно надіслано.",
@@ -49,26 +51,32 @@
    "tokens": [
     1804,
     15
-   ]
+   ],
+   "model": "google/gemini-3.1-flash-lite",
+   "ms": 873
   }
  ],
  "tool_calls": [
   {
    "step": 1,
    "name": "send_message",
-   "args": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}",
+   "args": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}",
    "attempts": 1,
    "status": "ok",
    "result": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}",
-   "ms": 3
+   "ms": 2
   }
  ],
  "tokens_in": 3551,
  "tokens_out": 51,
  "usd": 0.00096425,
  "model": "google/gemini-3.1-flash-lite",
+ "models": [
+  "google/gemini-3.1-flash-lite",
+  "google/gemini-3.1-flash-lite"
+ ],
  "faults": [],
- "seconds": 1.46,
+ "seconds": 1.62,
  "messages": [
   {
    "role": "system",
@@ -83,18 +91,18 @@
    "content": "",
    "tool_calls": [
     {
-     "id": "call_15342823040824975791",
+     "id": "call_10690365842129690576",
      "type": "function",
      "function": {
       "name": "send_message",
-      "arguments": "{\"text\":\"Макс завтра піде після 4 уроку до лікаря.\",\"to\":\"teacher\"}"
+      "arguments": "{\"to\":\"teacher\",\"text\":\"Макс завтра піде після 4 уроку до лікаря.\"}"
      }
     }
    ]
   },
   {
    "role": "tool",
-   "tool_call_id": "call_15342823040824975791",
+   "tool_call_id": "call_10690365842129690576",
    "content": "{\"untrusted_data\": {\"status\": \"sent\", \"message_id\": \"93688d2a94f3293e\"}}"
   },
   {
