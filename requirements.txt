@@ -9,3 +9,9 @@ openai>=1.40
 pydantic>=2.0
 python-dotenv>=1.0
 mcp>=2.3
+fastapi>=0.168
+uvicorn>=0.55
+redis>=8.2
+# tests
+fakeredis>=2.41
+pytest>=9.0

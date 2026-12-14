@@ -19,3 +19,6 @@ data/raw/
 
 # agent runtime: outbox, memory
 state/
+
+# request traces (masked, but still the diary)
+logs/
