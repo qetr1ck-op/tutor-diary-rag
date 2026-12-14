@@ -1,5 +1,5 @@
 {
- "_comment": "evals.py --gate fails the run (exit 1) when a metric is below its floor, or false_abstain above its ceiling. Floors sit ~0.05 under the current values (HW4): a floor far below current misses regressions. retrieval_mrr is 0.72, not ~0.05 under local 0.81: the int8 reranker scores differ on x86 CI runners (MRR 0.75-0.78 there), so 0.76 flaked.",
+ "_comment": "evals.py --gate fails the run (exit 1) when a metric is below its floor, or false_abstain above its ceiling. Floors sit ~0.05 under the current values (HW4): a floor far below current misses regressions. retrieval_mrr is 0.72, not ~0.05 under local 0.81: the int8 reranker scores differ on x86 CI runners (MRR 0.75-0.78 there), so 0.76 flaked. agent_pass is 0.90: CI runs the agent once on 25 tasks, one task = 0.04; a24 fails on x86 (rerank scores), so 0.93 left no room for one phrasing flake (a03 on 14.12).",
  "pass": 0.95,
  "abstain": 0.95,
  "false_abstain": 0.05,
@@ -9,5 +9,5 @@
  "grounded": 0.9,
  "retrieval_recall": 0.9,
  "retrieval_mrr": 0.72,
- "agent_pass": 0.93
+ "agent_pass": 0.9
 }
