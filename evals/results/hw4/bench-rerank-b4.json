@@ -1,0 +1,1135 @@
+{
+ "tag": "rerank-b4",
+ "url": "http://localhost:8000",
+ "questions": 20,
+ "runs": 3,
+ "concurrency": 1,
+ "date": "2026-12-14",
+ "cold": {
+  "n": 1,
+  "ok": 1,
+  "errors": 0,
+  "ttft": {
+   "p50": 3.016,
+   "p99": 3.016,
+   "mean": 3.016
+  },
+  "e2e": {
+   "p50": 3.251,
+   "p99": 3.251,
+   "mean": 3.251
+  },
+  "stage_model": {
+   "p50": 1.977,
+   "p99": 1.977,
+   "mean": 1.977
+  },
+  "stage_search": {
+   "p50": 1.016,
+   "p99": 1.016,
+   "mean": 1.016
+  },
+  "stage_retrieve": {
+   "p50": 0.283,
+   "p99": 0.283,
+   "mean": 0.283
+  },
+  "stage_rerank": {
+   "p50": 0.715,
+   "p99": 0.715,
+   "mean": 0.715
+  },
+  "stage_mcp_tools": {
+   "p50": 0.0,
+   "p99": 0.0,
+   "mean": 0.0
+  },
+  "stage_guard_in": {
+   "p50": 0.004,
+   "p99": 0.004,
+   "mean": 0.004
+  },
+  "stage_other": {
+   "p50": 0.155,
+   "p99": 0.155,
+   "mean": 0.155
+  },
+  "model_calls_per_request": 2,
+  "tokens_in_mean": 3783,
+  "tokens_out_mean": 99,
+  "usd_per_request": 0.001094,
+  "usd_per_1000": 1.094,
+  "idk": 0,
+  "fallback": 0
+ },
+ "warm": {
+  "n": 59,
+  "ok": 58,
+  "errors": 1,
+  "ttft": {
+   "p50": 2.566,
+   "p99": 7.664,
+   "mean": 2.936
+  },
+  "e2e": {
+   "p50": 2.763,
+   "p99": 8.372,
+   "mean": 3.316
+  },
+  "stage_model": {
+   "p50": 1.885,
+   "p99": 3.172,
+   "mean": 2.052
+  },
+  "stage_search": {
+   "p50": 0.338,
+   "p99": 5.416,
+   "mean": 1.245
+  },
+  "stage_retrieve": {
+   "p50": 0.046,
+   "p99": 0.687,
+   "mean": 0.087
+  },
+  "stage_rerank": {
+   "p50": 0.218,
+   "p99": 4.717,
+   "mean": 1.155
+  },
+  "stage_mcp_tools": {
+   "p50": 0.0,
+   "p99": 0.0,
+   "mean": 0.0
+  },
+  "stage_guard_in": {
+   "p50": 0.0,
+   "p99": 0.0,
+   "mean": 0.0
+  },
+  "stage_other": {
+   "p50": 0.006,
+   "p99": 0.021,
+   "mean": 0.007
+  },
+  "model_calls_per_request": 2.21,
+  "tokens_in_mean": 4284,
+  "tokens_out_mean": 163,
+  "usd_per_request": 0.001316,
+  "usd_per_1000": 1.316,
+  "idk": 3,
+  "fallback": 0
+ },
+ "rows": [
+  {
+   "run": 1,
+   "question": "Скільки завдань Макс виконав на контрольній з математики 30 вересня?",
+   "status": 200,
+   "ttft": 3.0156955829879735,
+   "e2e": 3.2510927080002148,
+   "trace_id": "c21e37561f464e009a325a9a04c82bce",
+   "stages": {
+    "model": 1977.0,
+    "search": 1016.0,
+    "retrieve": 283.3,
+    "rerank": 714.7,
+    "mcp_tools": 0.0,
+    "guard_in": 3.57,
+    "other": 155.43
+   }
+  },
+  {
+   "run": 1,
+   "question": "Скільки помилок Макс зробив у контрольній з англійської, яку переглядали 28 вересня?",
+   "status": 200,
+   "ttft": 1.7117692080209963,
+   "e2e": 1.883830000006128,
+   "trace_id": "78b6ff32f21c43588e910873e90798a8",
+   "stages": {
+    "model": 1553.0,
+    "search": 316.0,
+    "retrieve": 96.2,
+    "rerank": 218.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.04,
+    "other": 4.96
+   }
+  },
+  {
+   "run": 1,
+   "question": "Яку техніку читання показав Макс 13 жовтня?",
+   "status": 200,
+   "ttft": 1.6570963749836665,
+   "e2e": 1.9602315420052037,
+   "trace_id": "1233bf14fd8546488ece6f1affc2ca40",
+   "stages": {
+    "model": 1791.0,
+    "search": 152.0,
+    "retrieve": 39.3,
+    "rerank": 110.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 5.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "За що Макс отримав наліпку 12 жовтня?",
+   "status": 200,
+   "ttft": 2.701845833013067,
+   "e2e": 2.999330042017391,
+   "trace_id": "ebb057f4cd1b4b6c9723912833e3f338"
+  },
+  {
+   "run": 1,
+   "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
+   "status": 200,
+   "ttft": 2.7953037089901045,
+   "e2e": 2.9968989589833654,
+   "trace_id": "0a114659062341ae8a71ab2291fe953d",
+   "stages": {
+    "model": 1764.0,
+    "search": 1217.0,
+    "retrieve": 30.9,
+    "rerank": 1185.1,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 4.94
+   }
+  },
+  {
+   "run": 1,
+   "question": "Чому Макс плакав на танцях 27 жовтня?",
+   "status": 200,
+   "ttft": 1.8001347499957774,
+   "e2e": 2.0654706670029555,
+   "trace_id": "7d81a04ad2494cc39fe1142574283261",
+   "stages": {
+    "model": 1885.0,
+    "search": 163.0,
+    "retrieve": 43.8,
+    "rerank": 118.4,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 4.94
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що Макс робив в укритті 20 жовтня?",
+   "status": 200,
+   "ttft": 2.637181583006168,
+   "e2e": 3.59940516599454,
+   "trace_id": "968f5e9ccaab468e8aaa23a0c69092ca",
+   "stages": {
+    "model": 2578.0,
+    "search": 1004.0,
+    "retrieve": 29.7,
+    "rerank": 972.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 5.94
+   }
+  },
+  {
+   "run": 1,
+   "question": "Як Макс попросився в туалет на фізкультурі 11 листопада?",
+   "status": 200,
+   "ttft": 1.7394159589894116,
+   "e2e": 1.9513472499966156,
+   "trace_id": "7ca212c30df64b979c4ed93fe0966e23",
+   "stages": {
+    "model": 1767.0,
+    "search": 168.0,
+    "retrieve": 35.8,
+    "rerank": 130.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 4.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що було на інформатиці 30 вересня?",
+   "status": 200,
+   "ttft": 2.3176876670040656,
+   "e2e": 2.5854094579990488,
+   "trace_id": "3e4b1e44cbdc405d99d8d8def5ace1ed",
+   "stages": {
+    "model": 2443.0,
+    "search": 120.0,
+    "retrieve": 34.4,
+    "rerank": 82.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 7.94
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що вчили на англійській 3 листопада?",
+   "status": 200,
+   "ttft": 2.990662041993346,
+   "e2e": 3.2827882090059575,
+   "trace_id": "4f372091f8134bf9a5a3a05ae2e09012",
+   "stages": {
+    "model": 3128.0,
+    "search": 137.0,
+    "retrieve": 25.1,
+    "rerank": 110.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 6.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Які труднощі повторювались на 38 тижні?",
+   "status": 200,
+   "ttft": 2.565762457990786,
+   "e2e": 2.777377291000448,
+   "trace_id": "195d69de324e45cc8b0aa991e28fd48f",
+   "stages": {
+    "model": 2691.0,
+    "search": 66.0,
+    "retrieve": 64.8,
+    "rerank": 0.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 8.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що зробило 39-й тиждень важким?",
+   "status": 200,
+   "ttft": 4.8836557080212515,
+   "e2e": 5.633691583003383,
+   "trace_id": "9f5cefe7faa24204b16d33d57b23abe3",
+   "stages": {
+    "model": 2400.0,
+    "search": 3205.0,
+    "retrieve": 40.2,
+    "rerank": 3162.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 12.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "На яких уроках Макс спав на 40-му тижні?",
+   "status": 200,
+   "ttft": 4.240433541999664,
+   "e2e": 4.453808499994921,
+   "trace_id": "b98933211f6048e0a59b7aa7c5519bc1",
+   "stages": {
+    "model": 1816.0,
+    "search": 2622.0,
+    "retrieve": 208.2,
+    "rerank": 2411.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 3.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що відбувалося на осінніх канікулах?",
+   "status": 200,
+   "ttft": 4.031380291999085,
+   "e2e": 4.842789999995148,
+   "trace_id": "20d5fbe9a90d4d76951efef15d017f7f",
+   "stages": {
+    "model": 2089.0,
+    "search": 2736.0,
+    "retrieve": 61.0,
+    "rerank": 2674.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 3.94
+   }
+  },
+  {
+   "run": 1,
+   "question": "Як зараз справи з читанням?",
+   "status": 200,
+   "ttft": 6.222769166983198,
+   "e2e": 6.939177541993558,
+   "trace_id": "8a08fe090b8748628f8d71628ce4067e",
+   "stages": {
+    "model": 3172.0,
+    "search": 3733.0,
+    "retrieve": 45.6,
+    "rerank": 3684.1,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 20.92
+   }
+  },
+  {
+   "run": 1,
+   "question": "Як зараз Макс справляється з англійською?",
+   "status": 200,
+   "ttft": 4.319144125009188,
+   "e2e": 5.143221458012704,
+   "trace_id": "871fef21de3c4265beda62bee922f478",
+   "stages": {
+    "model": 2362.0,
+    "search": 2757.0,
+    "retrieve": 45.1,
+    "rerank": 2710.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 6.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Чи гризе Макс нігті останнім часом?",
+   "status": 200,
+   "ttft": 4.429833709000377,
+   "e2e": 4.879306584014557,
+   "trace_id": "c712f3d873cd4de0b25aacff3f8f9604",
+   "stages": {
+    "model": 2125.0,
+    "search": 2730.0,
+    "retrieve": 220.6,
+    "rerank": 2506.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 6.92
+   }
+  },
+  {
+   "run": 1,
+   "question": "Як пройшла контрольна з математики 23 жовтня?",
+   "status": 200,
+   "ttft": 1.6190314580162521,
+   "e2e": 1.757786208007019,
+   "trace_id": "44914b8d64aa45d08f8c92e8513ad395",
+   "stages": {
+    "model": 1482.0,
+    "search": 254.0,
+    "retrieve": 70.6,
+    "rerank": 181.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 6.93
+   }
+  },
+  {
+   "run": 1,
+   "question": "Як Макс написав диктант з англійської 10 листопада?",
+   "status": 200,
+   "ttft": 1.8864745000028051,
+   "e2e": 2.24018054199405,
+   "trace_id": "d92896dcbb3345bba8a33ab1b8cdf5f9",
+   "stages": {
+    "model": 1971.0,
+    "search": 252.0,
+    "retrieve": 76.8,
+    "rerank": 174.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 6.92
+   }
+  },
+  {
+   "run": 1,
+   "question": "Що Макс робив на музиці 28 вересня?",
+   "status": 200,
+   "ttft": 1.7163480409944896,
+   "e2e": 1.9960055830015335,
+   "trace_id": "b2b19fbfd8ac437894561d20f069e618",
+   "stages": {
+    "model": 1743.0,
+    "search": 240.0,
+    "retrieve": 63.4,
+    "rerank": 175.4,
+    "mcp_tools": 0.0,
+    "guard_in": 0.03,
+    "other": 2.97
+   }
+  },
+  {
+   "run": 2,
+   "question": "Скільки завдань Макс виконав на контрольній з математики 30 вересня?",
+   "status": 200,
+   "ttft": 1.4820645410218276,
+   "e2e": 1.7838682500005234,
+   "trace_id": "1816a44745cf415f9c12642b535ee00c",
+   "stages": {
+    "model": 1429.0,
+    "search": 338.0,
+    "retrieve": 25.4,
+    "rerank": 312.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 4.93
+   }
+  },
+  {
+   "run": 2,
+   "question": "Скільки помилок Макс зробив у контрольній з англійської, яку переглядали 28 вересня?",
+   "status": 200,
+   "ttft": 1.5464375000155997,
+   "e2e": 1.7109382500057109,
+   "trace_id": "d7f7f2ec16254f2ca07b4741c4ab4f9c",
+   "stages": {
+    "model": 1568.0,
+    "search": 128.0,
+    "retrieve": 23.9,
+    "rerank": 100.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 3.93
+   }
+  },
+  {
+   "run": 2,
+   "question": "Яку техніку читання показав Макс 13 жовтня?",
+   "status": 200,
+   "ttft": 1.5980411670170724,
+   "e2e": 1.88401554201846,
+   "trace_id": "3a24ffc824b14944af2004c5c16a5510",
+   "stages": {
+    "model": 1721.0,
+    "search": 145.0,
+    "retrieve": 21.0,
+    "rerank": 123.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 5.94
+   }
+  },
+  {
+   "run": 2,
+   "question": "За що Макс отримав наліпку 12 жовтня?",
+   "status": 200,
+   "ttft": 2.6696237919968553,
+   "e2e": 2.8699001249915455,
+   "trace_id": "3416171ce8f8477a9df796eff88406b3",
+   "stages": {
+    "model": 1833.0,
+    "search": 1019.0,
+    "retrieve": 21.6,
+    "rerank": 996.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 5.92
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
+   "status": 200,
+   "ttft": 2.610873332974734,
+   "e2e": 2.7201835829764605,
+   "trace_id": "32bef2d4b81649beaeb128e846b15d8b",
+   "stages": {
+    "model": 1463.0,
+    "search": 1243.0,
+    "retrieve": 22.4,
+    "rerank": 1219.3,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 4.94
+   }
+  },
+  {
+   "run": 2,
+   "question": "Чому Макс плакав на танцях 27 жовтня?",
+   "status": 200,
+   "ttft": 1.5959741249971557,
+   "e2e": 1.87333629099885,
+   "trace_id": "a138e66549514492a9bba75f0128cf50",
+   "stages": {
+    "model": 1617.0,
+    "search": 241.0,
+    "retrieve": 43.1,
+    "rerank": 196.3,
+    "mcp_tools": 0.0,
+    "guard_in": 0.03,
+    "other": 4.97
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що Макс робив в укритті 20 жовтня?",
+   "status": 200,
+   "ttft": 2.6627378329867497,
+   "e2e": 3.6473546249908395,
+   "trace_id": "b01c54535fb347d48e65085de9fe2831",
+   "stages": {
+    "model": 2433.0,
+    "search": 1192.0,
+    "retrieve": 82.9,
+    "rerank": 1106.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 5.95
+   }
+  },
+  {
+   "run": 2,
+   "question": "Як Макс попросився в туалет на фізкультурі 11 листопада?",
+   "status": 200,
+   "ttft": 1.688140915997792,
+   "e2e": 1.7816753329825588,
+   "trace_id": "7372991705e54884826bcbf5385bc221",
+   "stages": {
+    "model": 1512.0,
+    "search": 251.0,
+    "retrieve": 69.6,
+    "rerank": 180.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 2.92
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що було на інформатиці 30 вересня?",
+   "status": 200,
+   "ttft": 2.5992412499908824,
+   "e2e": 2.833275915996637,
+   "trace_id": "79b84cbbcc5d47f1a3e6d2430963f59b",
+   "stages": {
+    "model": 2698.0,
+    "search": 117.0,
+    "retrieve": 49.1,
+    "rerank": 64.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 6.94
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що вчили на англійській 3 листопада?",
+   "status": 200,
+   "ttft": 2.7076503749995027,
+   "e2e": 2.942253042012453,
+   "trace_id": "cf19be5bef8e41328245417a0506e196",
+   "stages": {
+    "model": 2770.0,
+    "search": 156.0,
+    "retrieve": 52.8,
+    "rerank": 100.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.02,
+    "other": 6.98
+   }
+  },
+  {
+   "run": 2,
+   "question": "Які труднощі повторювались на 38 тижні?",
+   "status": 200,
+   "ttft": 2.3113115830055904,
+   "e2e": 2.475234041980002,
+   "trace_id": "e4beb57a806441358ffcee2ada25af91",
+   "stages": {
+    "model": 2407.0,
+    "search": 51.0,
+    "retrieve": 47.6,
+    "rerank": 0.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 6.95
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що зробило 39-й тиждень важким?",
+   "status": 200,
+   "ttft": 4.821572415996343,
+   "e2e": 5.629836957989028,
+   "trace_id": "4ed889a319694a0aa42bd999f5361005",
+   "stages": {
+    "model": 2222.0,
+    "search": 3386.0,
+    "retrieve": 44.5,
+    "rerank": 3338.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 10.93
+   }
+  },
+  {
+   "run": 2,
+   "question": "На яких уроках Макс спав на 40-му тижні?",
+   "status": 200,
+   "ttft": 3.433591125009116,
+   "e2e": 3.542329209012678,
+   "trace_id": "a4333d0fc4fa48cc8f8253c0ae12e655",
+   "stages": {
+    "model": 1158.0,
+    "search": 2359.0,
+    "retrieve": 126.4,
+    "rerank": 2230.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 11.92
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що відбувалося на осінніх канікулах?",
+   "status": 200,
+   "ttft": 4.0549387500213925,
+   "e2e": 4.58339004201116,
+   "trace_id": "e93b8b63058146c99f105c97467d2dcf",
+   "stages": {
+    "model": 1757.0,
+    "search": 2806.0,
+    "retrieve": 181.4,
+    "rerank": 2623.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.14,
+    "other": 3.86
+   }
+  },
+  {
+   "run": 2,
+   "question": "Як зараз справи з читанням?",
+   "status": 200,
+   "ttft": 6.249760916020023,
+   "e2e": 6.960386375023518,
+   "trace_id": "b28073e292b04cfc9802d7e181a9c6ef",
+   "stages": {
+    "model": 2870.0,
+    "search": 4058.0,
+    "retrieve": 234.8,
+    "rerank": 3818.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 20.94
+   }
+  },
+  {
+   "run": 2,
+   "question": "Як зараз Макс справляється з англійською?",
+   "status": 200,
+   "ttft": 3.8088676670158748,
+   "e2e": 4.521029667026596,
+   "trace_id": "a5834c8f4d6f4e65b35d4ca7e1ae6b65",
+   "stages": {
+    "model": 2124.0,
+    "search": 2375.0,
+    "retrieve": 69.8,
+    "rerank": 2300.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.09,
+    "other": 7.91
+   }
+  },
+  {
+   "run": 2,
+   "question": "Чи гризе Макс нігті останнім часом?",
+   "status": 200,
+   "ttft": 4.098416499997256,
+   "e2e": 4.619134958018549,
+   "trace_id": "c784a65c09414c4a8fafed8b72ec338b",
+   "stages": {
+    "model": 1778.0,
+    "search": 2817.0,
+    "retrieve": 267.3,
+    "rerank": 2545.9,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 7.95
+   }
+  },
+  {
+   "run": 2,
+   "question": "Як пройшла контрольна з математики 23 жовтня?",
+   "status": 200,
+   "ttft": 1.9326880000007804,
+   "e2e": 2.2416902910044882,
+   "trace_id": "9edbb5413e224121987d52a8426566c5",
+   "stages": {
+    "model": 1802.0,
+    "search": 414.0,
+    "retrieve": 145.9,
+    "rerank": 264.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 10.95
+   }
+  },
+  {
+   "run": 2,
+   "question": "Як Макс написав диктант з англійської 10 листопада?",
+   "status": 200,
+   "ttft": 1.9447140420088544,
+   "e2e": 2.238559207995422,
+   "trace_id": "cbce6a47617548dd977d34d23dba08e4",
+   "stages": {
+    "model": 1875.0,
+    "search": 346.0,
+    "retrieve": 207.3,
+    "rerank": 137.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.03,
+    "other": 4.97
+   }
+  },
+  {
+   "run": 2,
+   "question": "Що Макс робив на музиці 28 вересня?",
+   "status": 200,
+   "ttft": 1.407050416979473,
+   "e2e": 1.6845311670040246,
+   "trace_id": "e2bf30647d88434086851830a84697e1",
+   "stages": {
+    "model": 1525.0,
+    "search": 140.0,
+    "retrieve": 32.0,
+    "rerank": 104.1,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 4.93
+   }
+  },
+  {
+   "run": 3,
+   "question": "Скільки завдань Макс виконав на контрольній з математики 30 вересня?",
+   "status": 200,
+   "ttft": 2.004657874989789,
+   "e2e": 2.222404041996924,
+   "trace_id": "a41ee5a953f44d96968d4da0963e6371",
+   "stages": {
+    "model": 1845.0,
+    "search": 358.0,
+    "retrieve": 42.7,
+    "rerank": 314.1,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 5.92
+   }
+  },
+  {
+   "run": 3,
+   "question": "Скільки помилок Макс зробив у контрольній з англійської, яку переглядали 28 вересня?",
+   "status": 200,
+   "ttft": 1.8629111250047572,
+   "e2e": 1.967525249987375,
+   "trace_id": "4be7f9e932ff483d84276f6612f596a3",
+   "stages": {
+    "model": 1801.0,
+    "search": 154.0,
+    "retrieve": 26.6,
+    "rerank": 125.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.09,
+    "other": 4.91
+   }
+  },
+  {
+   "run": 3,
+   "question": "Яку техніку читання показав Макс 13 жовтня?",
+   "status": 200,
+   "ttft": 2.436684708984103,
+   "e2e": 2.6844081669987645,
+   "trace_id": "479b9619d417441d94d65fc138051252",
+   "stages": {
+    "model": 2501.0,
+    "search": 171.0,
+    "retrieve": 27.0,
+    "rerank": 141.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.04,
+    "other": 3.96
+   }
+  },
+  {
+   "run": 3,
+   "question": "За що Макс отримав наліпку 12 жовтня?",
+   "status": 200,
+   "ttft": 2.54701095900964,
+   "e2e": 2.7628167920047417,
+   "trace_id": "9c02faefabe244b89ac5b789fd9d1ea9",
+   "stages": {
+    "model": 1715.0,
+    "search": 1032.0,
+    "retrieve": 23.6,
+    "rerank": 1006.1,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 4.93
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що Макс купив на гарбузовому ярмарку 21 жовтня?",
+   "status": 200,
+   "ttft": 3.529645500006154,
+   "e2e": 3.69290125000407,
+   "trace_id": "37b30de0f7ca443cbc1e4e30639a8efb",
+   "stages": {
+    "model": 1895.0,
+    "search": 1778.0,
+    "retrieve": 25.3,
+    "rerank": 1751.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 6.94
+   }
+  },
+  {
+   "run": 3,
+   "question": "Чому Макс плакав на танцях 27 жовтня?",
+   "status": 200,
+   "ttft": 1.5796533749962691,
+   "e2e": 1.8570212080085184,
+   "trace_id": "e32499a77c5249f783a51dbbda255763",
+   "stages": {
+    "model": 1652.0,
+    "search": 193.0,
+    "retrieve": 28.0,
+    "rerank": 163.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 3.93
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що Макс робив в укритті 20 жовтня?",
+   "status": 200,
+   "ttft": 2.9060778749990277,
+   "e2e": 3.668827916990267,
+   "trace_id": "28ba3584c0314bf5ac8f8b04a8cd005b",
+   "stages": {
+    "model": 2433.0,
+    "search": 1222.0,
+    "retrieve": 30.7,
+    "rerank": 1184.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.03,
+    "other": 3.97
+   }
+  },
+  {
+   "run": 3,
+   "question": "Як Макс попросився в туалет на фізкультурі 11 листопада?",
+   "status": 200,
+   "ttft": 1.693344375002198,
+   "e2e": 1.8603435000113677,
+   "trace_id": "1c53f25f2b7c4c3c94df9d52b7498c37",
+   "stages": {
+    "model": 1607.0,
+    "search": 237.0,
+    "retrieve": 86.4,
+    "rerank": 146.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 5.94
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що було на інформатиці 30 вересня?",
+   "status": 200,
+   "ttft": 2.4626242909871507,
+   "e2e": 2.7213297080015764,
+   "trace_id": "afe6e5ad5fb84b5787c1f91433dd8ab1",
+   "stages": {
+    "model": 2574.0,
+    "search": 125.0,
+    "retrieve": 19.4,
+    "rerank": 104.3,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 10.95
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що вчили на англійській 3 листопада?",
+   "status": 200,
+   "ttft": 2.7222779169969726,
+   "e2e": 2.8996092079905793,
+   "trace_id": "46d9fe8fd3f8481792d7fe8bfd87eb7c",
+   "stages": {
+    "model": 2703.0,
+    "search": 178.0,
+    "retrieve": 77.8,
+    "rerank": 95.7,
+    "mcp_tools": 0.0,
+    "guard_in": 0.08,
+    "other": 6.92
+   }
+  },
+  {
+   "run": 3,
+   "question": "Які труднощі повторювались на 38 тижні?",
+   "status": 200,
+   "ttft": 2.246407458995236,
+   "e2e": 2.6365240000013728,
+   "trace_id": "50a64d48b5ac4d1b90294a4bc90bda1f",
+   "stages": {
+    "model": 2564.0,
+    "search": 57.0,
+    "retrieve": 53.400000000000006,
+    "rerank": 0.0,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 3.94
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що зробило 39-й тиждень важким?",
+   "status": 200,
+   "ttft": 4.530496665975079,
+   "e2e": 5.358548749994952,
+   "trace_id": "d7a09d535bbb4944ac4c217f8ebc230e",
+   "stages": {
+    "model": 2250.0,
+    "search": 3093.0,
+    "retrieve": 24.9,
+    "rerank": 3065.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 5.94
+   }
+  },
+  {
+   "run": 3,
+   "question": "На яких уроках Макс спав на 40-му тижні?",
+   "status": 200,
+   "ttft": 4.928552250028588,
+   "e2e": 5.153803542023525,
+   "trace_id": "34dc104928ff4ad8a4ec88f3a0c1ce5e",
+   "stages": {
+    "model": 1632.0,
+    "search": 3499.0,
+    "retrieve": 32.5,
+    "rerank": 3461.8,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 13.93
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що відбувалося на осінніх канікулах?",
+   "status": 200,
+   "ttft": 5.923331624973798,
+   "e2e": 6.804989832977299,
+   "trace_id": "a755342078c341eb8977dab6cc37635c",
+   "stages": {
+    "model": 2400.0,
+    "search": 4383.0,
+    "retrieve": 299.9,
+    "rerank": 4079.2,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 7.94
+   }
+  },
+  {
+   "run": 3,
+   "question": "Як зараз справи з читанням?",
+   "status": 200,
+   "ttft": 7.664404041977832,
+   "e2e": 8.372401999979047,
+   "trace_id": "f86cef40a77f4d6eaef7df2d95935c65",
+   "stages": {
+    "model": 2935.0,
+    "search": 5416.0,
+    "retrieve": 687.3,
+    "rerank": 4716.700000000001,
+    "mcp_tools": 0.0,
+    "guard_in": 0.05,
+    "other": 9.95
+   }
+  },
+  {
+   "run": 3,
+   "question": "Як зараз Макс справляється з англійською?",
+   "status": 200,
+   "ttft": 3.53730224998435,
+   "e2e": 4.235833166982047,
+   "trace_id": "9dc72bef02ea4a61a251b1b78c4a7317",
+   "stages": {
+    "model": 1950.0,
+    "search": 2264.0,
+    "retrieve": 172.7,
+    "rerank": 2089.4,
+    "mcp_tools": 0.0,
+    "guard_in": 0.03,
+    "other": 5.97
+   }
+  },
+  {
+   "run": 3,
+   "question": "Чи гризе Макс нігті останнім часом?",
+   "status": 200,
+   "ttft": 2.9263940420059953,
+   "e2e": 3.307944625004893,
+   "trace_id": "db9a5d37b6d44094a20ea03ef643b919",
+   "stages": {
+    "model": 1335.0,
+    "search": 1954.0,
+    "retrieve": 137.6,
+    "rerank": 1810.3,
+    "mcp_tools": 0.0,
+    "guard_in": 0.04,
+    "other": 3.96
+   }
+  },
+  {
+   "run": 3,
+   "question": "Як пройшла контрольна з математики 23 жовтня?",
+   "status": 200,
+   "ttft": 1.9570870000170544,
+   "e2e": 2.267942666017916,
+   "trace_id": "711452aefab2465f9736f9ecd2d9f961",
+   "stages": {
+    "model": 1935.0,
+    "search": 309.0,
+    "retrieve": 142.6,
+    "rerank": 165.3,
+    "mcp_tools": 0.0,
+    "guard_in": 0.14,
+    "other": 6.86
+   }
+  },
+  {
+   "run": 3,
+   "question": "Як Макс написав диктант з англійської 10 листопада?",
+   "status": 200,
+   "ttft": 1.6719006249913946,
+   "e2e": 1.9408842500124592,
+   "trace_id": "88ae972f0ec14e428684c3eee0c2775b",
+   "stages": {
+    "model": 1726.0,
+    "search": 197.0,
+    "retrieve": 91.3,
+    "rerank": 105.5,
+    "mcp_tools": 0.0,
+    "guard_in": 0.07,
+    "other": 4.93
+   }
+  },
+  {
+   "run": 3,
+   "question": "Що Макс робив на музиці 28 вересня?",
+   "status": 200,
+   "ttft": 2.3663659160083625,
+   "e2e": 2.3724429580033757,
+   "trace_id": "a1c8c04dbd5245c78a8e3d2d4e0fc2fa",
+   "stages": {
+    "model": 2244.0,
+    "search": 109.0,
+    "retrieve": 26.0,
+    "rerank": 81.6,
+    "mcp_tools": 0.0,
+    "guard_in": 0.06,
+    "other": 8.94
+   }
+  }
+ ]
+}

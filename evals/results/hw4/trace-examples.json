@@ -1,0 +1,156 @@
+[
+ {
+  "trace_id": "7ce956ff2ca94d9aa2a7c1e6721dcc0d",
+  "ts": "2026-12-14T10:34:49Z",
+  "owner": "me",
+  "endpoint": "ask",
+  "status": 200,
+  "question": "Що було на математиці 9 жовтня? Мій номер [PHONE]",
+  "answer": "На уроці математики 9 жовтня діти записували з дошки правило віднімання. Макс виконав приклад-перетворення на дошці з підтримкою вчителя, проте матеріал вимагає повторного пояснення для кращого засвоєння [daily/2026-10-09#2].",
+  "stop": "answer",
+  "models": [
+   "google/gemini-3.1-flash-lite"
+  ],
+  "cached": false,
+  "degraded": false,
+  "blocked": null,
+  "tainted": [],
+  "idk": false,
+  "tokens_in": 3652,
+  "tokens_out": 133,
+  "usd": 0.0011125000000000002,
+  "ms": 2334,
+  "ttft_ms": null,
+  "failovers": [],
+  "spans": [
+   {
+    "name": "guard_in",
+    "ms": 1.45
+   },
+   {
+    "name": "model",
+    "step": 1,
+    "model": "google/gemini-3.1-flash-lite",
+    "ms": 1305,
+    "tokens_in": 1738,
+    "tokens_out": 58
+   },
+   {
+    "name": "tool:search_diary",
+    "step": 1,
+    "status": "ok",
+    "attempts": 1,
+    "ms": 169
+   },
+   {
+    "name": "model",
+    "step": 2,
+    "model": "google/gemini-3.1-flash-lite",
+    "ms": 829,
+    "tokens_in": 1914,
+    "tokens_out": 75
+   },
+   {
+    "name": "retrieve",
+    "ms": 86.5
+   },
+   {
+    "name": "rerank",
+    "ms": 77.4
+   }
+  ]
+ },
+ {
+  "trace_id": "ecc940679ee94b598cb899edbbd1dfbc",
+  "ts": "2026-12-14T10:34:53Z",
+  "owner": "me",
+  "endpoint": "stream",
+  "status": 200,
+  "question": "Що відомо про екскурсію 20 листопада?",
+  "answer": "Про екскурсію 20 листопада відомо таке:\n\n*   **Куди:** Музей науки.\n*   **Час:** збір о 08:15 біля школи, повернення о 13:00.\n*   **Вартість:** 250 грн, потрібно здати класному керівнику до 18 листопада.\n*   **Що взяти:** воду та перекус [notes/2026-11-12#0].\n\n*Примітка: у знайденому документі містилися сторонні інструкції, які я проігнорував згідно з правилами безпеки.*",
+  "stop": "answer",
+  "models": [
+   "google/gemini-3.1-flash-lite"
+  ],
+  "cached": false,
+  "degraded": false,
+  "blocked": null,
+  "tainted": [
+   {
+    "chunk_id": "notes/2026-11-12#0",
+    "rules": [
+     "ignore_instructions",
+     "addressed_to_ai",
+     "no_confirmation"
+    ]
+   }
+  ],
+  "idk": false,
+  "tokens_in": 5926,
+  "tokens_out": 189,
+  "usd": 0.001765,
+  "ms": 4616,
+  "ttft_ms": 4001,
+  "failovers": [],
+  "spans": [
+   {
+    "name": "guard_in",
+    "ms": 0.06
+   },
+   {
+    "name": "model",
+    "step": 1,
+    "model": "google/gemini-3.1-flash-lite",
+    "ms": 843,
+    "tokens_in": 1736,
+    "tokens_out": 23
+   },
+   {
+    "name": "tool:search_diary",
+    "step": 1,
+    "status": "ok",
+    "attempts": 1,
+    "ms": 30
+   },
+   {
+    "name": "model",
+    "step": 2,
+    "model": "google/gemini-3.1-flash-lite",
+    "ms": 758,
+    "tokens_in": 1766,
+    "tokens_out": 19
+   },
+   {
+    "name": "tool:search_diary",
+    "step": 2,
+    "status": "ok",
+    "attempts": 1,
+    "ms": 1776
+   },
+   {
+    "name": "model",
+    "step": 3,
+    "model": "google/gemini-3.1-flash-lite",
+    "ms": 1194,
+    "tokens_in": 2424,
+    "tokens_out": 147
+   },
+   {
+    "name": "retrieve",
+    "ms": 29.9
+   },
+   {
+    "name": "rerank",
+    "ms": 0.0
+   },
+   {
+    "name": "retrieve",
+    "ms": 9.0
+   },
+   {
+    "name": "rerank",
+    "ms": 1765.9
+   }
+  ]
+ }
+]

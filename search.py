@@ -30,7 +30,8 @@ EMBED_MODELS = {"minilm": "sentence-transformers/paraphrase-multilingual-MiniLM-
 RERANKERS = {"ms-marco": "Xenova/ms-marco-MiniLM-L-6-v2", "bge-m3": "BAAI/bge-reranker-v2-m3-int8"}
 EMBED = os.getenv("EMBED", "mpnet")
 RERANK = os.getenv("RERANK", "bge-m3")
-K, CANDIDATES, RRF_K = 5, 20, 60
+K, RRF_K = 5, 60
+CANDIDATES = int(os.getenv("CANDIDATES", "20"))   # hybrid hits that go to the reranker: its cost grows linearly with it
 _rerankers: dict[str, TextCrossEncoder] = {}
 
 
@@ -170,8 +171,17 @@ def rerank(query: str, candidates: list[dict], k: int = K, reranker: str = RERAN
     if not candidates:
         return []
     if reranker not in _rerankers:
-        _rerankers[reranker] = TextCrossEncoder(RERANKERS[reranker], cache_dir=str(CACHE / "models"))
-    scores = list(_rerankers[reranker].rerank(query, [c["text"] for c in candidates]))
+        # HW4: 4 ONNX threads. The default (all cores) oversubscribes the CPU: in docker a 20-pair rerank took 3.9 s
+        # with 11 threads and 3.0 s with 4, same scores to the last digit. RERANK_THREADS=0 = the old default.
+        threads = int(os.getenv("RERANK_THREADS", "4")) or None
+        _rerankers[reranker] = TextCrossEncoder(RERANKERS[reranker], cache_dir=str(CACHE / "models"), threads=threads)
+    # Pairs sorted by length, in small batches: a batch is padded to its longest pair, so one long chunk in a single
+    # batch of 20 made every pair pay for its length. RERANK_BATCH=64 = the old single batch.
+    order = sorted(range(len(candidates)), key=lambda i: len(candidates[i]["text"]))
+    batch = int(os.getenv("RERANK_BATCH", "64"))  # HW4: 4 was rejected, it broke agent task a24 and gave nothing in docker
+    scores = [0.0] * len(candidates)
+    for i, s in zip(order, _rerankers[reranker].rerank(query, [candidates[i]["text"] for i in order], batch_size=batch)):
+        scores[i] = s
     return [{**c, "score": float(s)} for s, c in sorted(zip(scores, candidates), key=lambda x: -x[0])][:k]
 
 
