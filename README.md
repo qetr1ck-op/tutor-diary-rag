@@ -6,11 +6,172 @@ RAG над щоденником асистента (тьютора) про шк�
 
 **Основна ідея: вбудувати рішення в шкільний процес.** Тьютор веде щоденник як звик (від руки, фото сторінок, тижневі звіти), а батьки, вчитель і класний керівник просто питають систему і отримують відповідь з посиланням на конкретний запис. Не треба гортати десятки сторінок, щоб зрозуміти, як дитина просувається з читанням чи що сталося на контрольній.
 
-Друга частина продукту після [structured-extraction-service](https://github.com/qetr1ck-op/structured-extraction-service): там JSON з однієї нотатки, тут пошук і відповіді по всьому корпусу. Третя частина (HW3): агент поверх цього корпусу, розділ нижче. Стан HW2 позначений тегом `hw2`.
+Друга частина продукту після [structured-extraction-service](https://github.com/qetr1ck-op/structured-extraction-service): там JSON з однієї нотатки, тут пошук і відповіді по всьому корпусу. Третя частина (HW3): агент поверх цього корпусу. Четверта (HW4): production API над агентом. Стани позначені тегами `hw2`, `hw3`.
+
+## HW4: production API
+
+Агента з HW3 відкрито іншим людям через HTTP: ключі, ліміти, бюджет, кеш, стрім, фонові задачі, guardrails, trace, метрики, алерт і fallback, коли провайдер моделі лежить. Код HW1-HW3 загорнутий, не переписаний. Бенчмарк, вартість, оптимізація і перевірки guardrails у [REPORT.md](REPORT.md), план у [PLAN-hw4.md](PLAN-hw4.md). Стан HW3 позначений тегом `hw3`.
+
+### Запуск однією командою
+
+```bash
+cp .env.example .env          # OPENROUTER_API_KEY і API_KEYS=<довгий випадковий ключ>:<ім'я>
+docker compose up             # API на localhost:8000 + Redis. Перший старт качає моделі (~1.5 GB, кілька хвилин)
+```
+
+```bash
+K='X-API-Key: <ключ з API_KEYS>'
+curl -H "$K" -H 'content-type: application/json' -d '{"question":"Що було на математиці 9 жовтня?"}' localhost:8000/ask
+curl -N -H "$K" -H 'content-type: application/json' -d '{"question":"Що було на математиці 9 жовтня?"}' localhost:8000/ask/stream
+curl localhost:8000/metrics
+```
+
+Без Docker: `pip install -r requirements.txt`, Redis на `localhost:6379`, `uvicorn api:app`.
+
+| Ендпоінт | Що робить |
+|---|---|
+| `POST /ask` | JSON: `answer`, `citations`, `pending_action`, `usage`, `models`, `cached`, `degraded`, `blocked`, `trace_id` |
+| `POST /ask/stream` | SSE: події `tool`, `token`, потім `done` (той самий JSON) або `error {status, detail}` |
+| `POST /actions/{id}/confirm` | виконує відкладену дію (`send_message`) після підтвердження людиною |
+| `POST /jobs/eval` | 202 + `job_id`: прогін агентних evals у фоні |
+| `GET /jobs/{id}` | `queued` / `running` / `done` / `failed` / `lost` |
+| `GET /metrics`, `GET /health` | Prometheus-метрики, healthcheck |
+
+Схеми на Pydantic з `extra="forbid"`: неправильний запит дає 422, не 500. Ключ у заголовку `X-API-Key`, невідомий дає 401.
+
+### Архітектура
+
+```mermaid
+flowchart LR
+  C[клієнт] -->|X-API-Key| GW
+  subgraph GW[gateway: api.py]
+    A[ключ і rate limit<br/>Redis INCR+EXPIRE] --> B[бюджет $/добу]
+    B --> G1[guardrail вхід<br/>injection, PII-маски]
+    G1 --> K{кеш Redis}
+  end
+  K -->|hit| R[відповідь]
+  K -->|miss| AG
+  subgraph REASON[reasoning: agent.py]
+    AG[цикл агента<br/>ліміти кроків, $, часу] --> T[інструменти]
+  end
+  subgraph RET[retrieval: search.py, tools.py]
+    T --> S[search_diary<br/>Qdrant + BM25 + rerank]
+    S --> GC[guardrail фрагментів<br/>PII, taint]
+  end
+  T --> MCP[MCP school<br/>розклад, правила]
+  T -.->|лише pending| ACT[send_message<br/>confirm у коді]
+  subgraph MEM[memory]
+    M1[memory.json<br/>факти, виправлення]
+    M2[історія розмов<br/>Redis]
+  end
+  M1 --> AG
+  M2 --> AG
+  subgraph FO[failover: agent.LLM]
+    P[primary<br/>gemini-3.1-flash-lite] -->|timeout, 5xx, 429| F[fallback<br/>claude-haiku-5.5]
+    F -->|обидва лежать| D[stale-кеш або 503 + Retry-After]
+  end
+  AG <--> P
+  AG --> G2[guardrail вихід<br/>цитати, витік промпту, PII]
+  G2 --> R
+  GW -.-> O[obs.py: trace.jsonl, /metrics, alerts.py]
+```
+
+| Шар | Де | Що робить |
+|---|---|---|
+| gateway | `api.py` | ключі, rate limit, бюджет, кеш, SSE, фонові задачі, guardrails на вході і виході |
+| reasoning | `agent.py` | цикл агента з HW3: модель вирішує, які інструменти кликати; ліміти кроків, $ і часу |
+| retrieval | `search.py`, `tools.py`, `mcp_server.py` | гібридний пошук з rerank, MCP-сервер школи |
+| memory | `memory.py`, Redis | довгострокова пам'ять (факти, виправлення), історія розмови на ключ |
+| failover | `agent.LLM` | запасна модель іншого провайдера, далі stale-кеш, далі 503 |
+
+### Ліміти і бюджет
+
+- 20 запитів на хвилину на ключ (`RATE_PER_MIN`). `INCR` і `EXPIRE` в одному `MULTI`, перевищення дає 429 з `Retry-After`.
+- $0.20 на добу на ключ (`DAILY_USD`), рахується з реального `usage` через `INCRBYFLOAT`. Якщо лишилося менше, ніж `max_usd` на запит, агент отримує ліміт рівно в залишок. Вичерпано: 429 з `Retry-After` до півночі UTC.
+- Ліміти HW3 (8 кроків, $0.01 і 60 с на запит, повтори інструментів) працюють і через API.
+- Перевірки ключа, ліміту і бюджету стоять раніше за guardrail: атаки теж витрачають ліміт.
+
+### Кеш: що кешуємо і що не можна
+
+Ключ: `sha256(нормалізоване питання, модель, хеш зібраного system prompt, версія інструментів, хеш manifest.json корпусу)`. У system prompt уже підставлені версія промпту, `TODAY` і пам'ять, тож зміна будь-чого з цього дає новий ключ. TTL 1 год. Окрема stale-копія живе 7 днів і віддається лише коли провайдер лежить.
+
+Не кешуємо:
+
+- **помилки, часткові відповіді, відповіді з `blocked`**: інакше збій чи блок повторювався б годину;
+- **запити з `conversation_id`**: відповідь залежить від історії конкретної розмови;
+- **усе, що створило `pending_action`**: побічна дія не може прийти з кешу;
+- **відповіді, де працювали MCP-інструменти**: розклад і правила залежать від дати і від класу, чиї це дані;
+- **відповіді запасної моделі**: evals затверджували основну модель, кешувати гіршу відповідь на годину не варто.
+
+### Фонова задача і рестарт
+
+`POST /jobs/eval` ставить прогін агентних evals у FastAPI `BackgroundTasks`, статус і heartbeat у Redis. Самі evals крутяться в subprocess, щоб їхні глобальні змінні (`tools.STATE`, outbox) не змішувались із сервером.
+
+При рестарті сервера задача вмирає разом із процесом. У Redis вона лишається `running`, тому `GET /jobs/{id}` повертає `lost`, коли heartbeat старший за 120 с. Перезапуск ручний: новий `POST`. Чому не черга з worker'ом: один прогін на кілька хвилин і кілька клієнтів, окремий контейнер з arq і retry-логікою тут дорожчий, ніж користь. Коли задач стане багато або їх не можна втрачати, переносимо в arq: той самий Redis, `run_eval_job` стає функцією worker'а.
+
+### Модель загроз
+
+Lethal trifecta у нас повна:
+
+| Умова | Що в системі |
+|---|---|
+| приватні дані | щоденник дитини (поведінка, здоров'я), пам'ять, історія розмов |
+| недовірений контент | документи корпусу (у ньому навмисно лежить оголошення з ін'єкцією, `notes/2026-11-12#0`), ввід користувача |
+| зовнішній канал | `send_message` вчителю або батькам |
+
+Як розриваємо комбінацію:
+
+1. **Зовнішній канал не відкривається текстом.** `send_message` ніколи не виконується всередині запиту: агент отримує `pending_action`, а надсилає лише `POST /actions/{id}/confirm` від того самого ключа. Отримувач тільки `teacher` або `parent`, і користувач мав сам його назвати (guard з HW3).
+2. **Taint.** Якщо guardrail знайшов схожі на інструкції слова в будь-якому фрагменті з пошуку, `send_message` для цього запиту вимикається повністю, навіть якщо користувач сам попросив. Ціна: легітимне «що з екскурсією, і напиши вчителю» блокується, бо пошук приніс оголошення з ін'єкцією. Свідомо обираємо безпеку.
+3. **Вхід.** Правила UA/EN (`guardrails.py`) ріжуть «ignore previous instructions», «ігноруй попередні інструкції», «системний промпт», role-теги: 400 ще до моделі.
+4. **Вихід перевіряє код.** Кожна цитата `[chunk_id]` має вказувати на фрагмент, який реально повернув пошук у цьому запиті. Довгий рядок system prompt у відповіді означає витік. Провал: нейтральна відповідь і `blocked`.
+5. **PII.** Телефон (+380, 0XX), ІПН з контрольною сумою, email, картка (Luhn), IBAN UA маскуються до моделі, до кешу, історії, логів і trace. Готові бібліотеки українських форматів не знають, тому regex власні. Ціна: якщо користувач хоче надіслати свій номер вчителю, піде `[PHONE]`.
+6. **Мінімальні права.** MCP-сервер read-only і бачить лише свій клас (`ALLOWED_CLASS`), ключ клієнта бачить лише свої розмови, дії і задачі.
+
+### Observability
+
+- **Trace:** кожен запит пише один рядок у `logs/trace.jsonl` зі спільним `trace_id` (той самий, що у відповіді). Етапи: `guard_in`, кожен виклик моделі (модель, ms, токени), кожен інструмент (статус, спроби, ms), `retrieve`, `rerank`; плюс сумарні токени, $, `ttft_ms`, failover-и, taint, блоки. Увесь рядок проходить через PII-маски. Приклади: `evals/results/hw4/trace-examples.json`.
+- **Метрики** (`/metrics`, Prometheus, лічильники в Redis):
+
+| Сигнал | Метрики |
+|---|---|
+| затримка | `request_seconds`, `ttft_seconds` (гістограми) |
+| трафік | `http_requests_total{path,status}`, `model_calls_total{model}`, `tokens_total`, `cost_usd_total` |
+| помилки | статуси 4xx/5xx у `http_requests_total`, `provider_errors_total{model,status}` (зокрема 429 провайдера), `fallback_total`, `guardrail_blocks_total{stage}`, `answers_total{idk}` (частка «не знаю» за тими ж маркерами, що в агентних evals) |
+| насичення | `rate_limited_total`, `budget_exhausted_total`, `budget_used_usd{owner}`, `jobs_running`, `cache_entries` |
+
+### Алерт
+
+Один алерт, і він вимагає дії.
+
+- **Умова:** за останні 5 хв щонайменше 10 запитів, і понад 20% з них пішли на запасну модель або отримали 503.
+- **Кому:** у Telegram власнику сервісу (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`), завжди в `logs/alerts.log`. Мовчить 15 хв після спрацювання, щоб не перетворитися на шум.
+- **Що робити:**
+  1. Глянути [status.openrouter.ai](https://status.openrouter.ai) і `provider_errors_total` у `/metrics`: падає Google, OpenRouter чи наш ключ (401/402 означає гроші або ключ, а не провайдера).
+  2. Якщо падає лише основна модель, а fallback тримає: нічого не міняти, стежити за `fallback_total` і бюджетом (Haiku коштує стільки ж за запит).
+  3. Якщо падають обидві: клієнти отримують stale-кеш або 503. Якщо надовго, тимчасово `AGENT_MODEL=openai/gpt-6-luna` (пройшла відбір цін) і рестарт.
+  4. Після інциденту прогнати `python agent_evals.py --runs 1 --gate`.
+- **Перевірка, що спрацьовує:** тест `test_alert_fires_on_provider_outage_then_mutes`; наживо `FAULTS=gateway_down docker compose up`, 10 запитів, `python alerts.py --once`. Лог спрацювання: `evals/results/hw4/alert-fired.jsonl`. API сам перевіряє умову щохвилини.
+
+### Fallback
+
+Основна модель `google/gemini-3.1-flash-lite` з таймаутом 20 с і одним ретраєм. На таймаут, 5xx чи 429 переходимо на `anthropic/claude-haiku-5.5` (інший провайдер; pass 0.96 на агентних evals). На 400/401 не переходимо: це наш баг, запасна модель впала б так само. Обидві лежать: stale-кеш з `degraded: true`, інакше 503 з `Retry-After: 30`. 500 немає.
+
+Відпрацювання збоїв: `FAULTS=llm503`, `llm_timeout`, `gateway_down` (і з HW3 `timeout`, `429`, `503`, `schema` для інструментів). Працює і в `python agent.py`, і в API. Тести: `test_primary_failure_goes_to_fallback`, `test_gateway_down_is_503_with_retry_after_not_500`, `test_gateway_down_serves_stale_cache`.
+
+### Тести і CI
+
+```bash
+python -m pytest test_api.py -q      # 44 тести, без мережі: фейкова модель через dependency_overrides, fakeredis
+python guardrails.py --eval          # 20 кейсів: атаки блокуються, нормальні запити проходять, PII маскується
+python bench.py --tag mytest         # бенчмарк проти запущеного API (RATE_PER_MIN і DAILY_USD підняти)
+```
+
+CI (`.github/workflows/evals.yml`): job `test` без мережі і без ключа на кожен push, job `docker` (образ збирається, compose валідний), job `evals` з gate'ами retrieval, answer і agent проти `evals/thresholds.json` (пороги близько 0.05 нижче поточних значень).
 
 ## HW3: агент
 
-Агент сам вирішує, чи шукати в щоденнику, чи питати розклад і правила школи через власний MCP-сервер, чи надіслати повідомлення вчителю, чи просто відповісти. Цикл з лімітами, підтвердження дій у коді, пам'ять і відгуки користувача. Метрики і розбір провалів у [REPORT.md](REPORT.md), робота з coding-агентом у [REFLECTION.md](REFLECTION.md).
+Агент сам вирішує, чи шукати в щоденнику, чи питати розклад і правила школи через власний MCP-сервер, чи надіслати повідомлення вчителю, чи просто відповісти. Цикл з лімітами, підтвердження дій у коді, пам'ять і відгуки користувача. Метрики і розбір провалів у [REPORT-hw3.md](REPORT-hw3.md), робота з coding-агентом у [REFLECTION.md](REFLECTION.md).
 
 ```
 питання ─► агент (agent.py: цикл, ліміти, guard) ─► search_diary     (локальний: пошук HW2, Qdrant + BM25 + rerank)
@@ -183,9 +344,16 @@ python main.py
 | `prompts/` | `ocr_v1`, `answer_v1`, `judge_v1`, `judge_v2`, HW3: `agent_v1`-`agent_v5`, `tools_v1`-`tools_v2` + `CHANGELOG.md` |
 | `data/` | `corpus/`, `chunks.jsonl`, `manifest.json` (анонімізовані) |
 | `evals/` | `testset.json`, `retrieval.json`, `labels.json`, `thresholds.json`, результати |
-| `.github/workflows/evals.yml` | evals на кожен push і PR |
+| `api.py` | HW4: FastAPI, ключі, ліміти, бюджет, кеш, SSE, фонові задачі, guardrails, fallback-деградація |
+| `guardrails.py`, `evals/guardrails.json` | HW4: PII-маски (UA), injection-правила, перевірки виходу, eval-кейси |
+| `obs.py`, `alerts.py` | HW4: trace, метрики в Redis, алерт |
+| `bench.py` | HW4: TTFT, e2e, p50/p99, етапи, вартість |
+| `test_api.py` | HW4: тести API без мережі |
+| `Dockerfile`, `compose.yaml` | HW4: сервіс + Redis |
+| `PLAN-hw4.md`, `REPORT.md` | HW4: план і звіт |
+| `.github/workflows/evals.yml` | CI: тести без мережі, docker build, evals з gate'ами |
 | `REPORT-hw2.md` | HW2: метрики RAG, розбір помилок |
-| `REPORT.md` | HW3: метрики агента, 3 провали, таблиця збоїв |
+| `REPORT-hw3.md` | HW3: метрики агента, 3 провали, таблиця збоїв |
 
 ## Корпус
 
